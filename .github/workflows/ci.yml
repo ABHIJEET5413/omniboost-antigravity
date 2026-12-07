@@ -1,0 +1,45 @@
+name: OmniBoost Verification CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate Skills, Triggers, Diagrams, Stubs & CLI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate skill structure, frontmatter, line caps & links
+        run: node scripts/validate-skills.mjs
+
+      - name: Check skill trigger overlap
+        run: node scripts/check-trigger-overlap.mjs
+
+      - name: Validate Mermaid diagrams across Markdown files
+        run: node scripts/validate-diagrams.mjs
+
+      - name: Scan for stubs, empty catches & leaked secrets
+        run: node scripts/check-stubs.mjs
+
+      - name: Verify CLI skill catalog
+        run: node cli/install.mjs list
+
+      - name: Run CLI install, doctor & uninstall smoke test
+        run: |
+          node cli/install.mjs install --workspace --bundle all --with-agents --target /tmp/omniboost-ci-smoke
+          node cli/install.mjs doctor --target /tmp/omniboost-ci-smoke
+          node cli/install.mjs uninstall --target /tmp/omniboost-ci-smoke
+          rm -rf /tmp/omniboost-ci-smoke

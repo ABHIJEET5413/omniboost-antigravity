@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Logs & Environment Secrets
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# Private Docs / Source PDFs
+*.pdf
+
+# Temporary & Smoke Test Directories
+tmp/
+.tmp/
+coverage/
+omniboost-smoke-test/
+*-smoke-test/
+.omniboost-pr-check/
