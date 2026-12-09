@@ -150,16 +150,17 @@ node scripts/check-stubs.mjs              # Recursive scan for placeholders, ell
 
 ## Reproducible Before-vs-After Benchmark Suite
 
-OmniBoost ships four standardized 100-point engineering benchmarks in [benchmarks/README.md](benchmarks/README.md) to measure **Plain Fast Model (Baseline)** vs. **Fast Model + OmniBoost** objectively:
+OmniBoost ships four standardized 100-point engineering benchmarks and starter fixtures in [benchmarks/README.md](benchmarks/README.md) to measure **Plain Fast Model (Baseline)** vs. **Fast Model + OmniBoost** objectively. Verified paired results on **Gemini 4 Hydrogen** (`OmniBoost v1.0.0`, `--global --bundle all` — full itemized rubric breakdown in [benchmarks/RESULTS.md](benchmarks/RESULTS.md)):
 
 | Benchmark | Scenario | Rubric Focus | Baseline | + OmniBoost | Delta |
 | --- | --- | --- | :---: | :---: | :---: |
-| [B01](benchmarks/tasks/01-fullstack-saas-debug.md) | Multi-file SaaS billing + N+1 & race fix | Spec (15), RBAC (20), N+1/Race (25), Validation (20), Tests (20) | `__/100` | `__/100` | `+__` |
-| [B02](benchmarks/tasks/02-ml-training-pipeline.md) | Imbalanced ML training & eval pipeline | Anti-Leakage (25), Seeds (15), Sanity (20), Metrics (20), Checkpoints (20) | `__/100` | `__/100` | `+__` |
-| [B03](benchmarks/tasks/03-gamedev-architecture.md) | Frame-independent 2D action controller | Fixed-Step (25), FSM (25), Pool/GC (20), Boundaries (15), Harness (15) | `__/100` | `__/100` | `+__` |
-| [B04](benchmarks/tasks/04-srh-logical-blueprint.md) | Flash-sale SRH, HLD, ERD & sequences | SRH/NFR (20), HLD (20), ERD/Idx (25), Failure Seq (20), Validator (15) | `__/100` | `__/100` | `+__` |
+| [B01](benchmarks/tasks/01-fullstack-saas-debug.md) | Multi-file SaaS billing + N+1 & race fix | Spec (15), RBAC (20), N+1/Race (25), Validation (20), Tests (20) | `86/100` | `92/100` | `+6` |
+| [B02](benchmarks/tasks/02-ml-training-pipeline.md) | Imbalanced ML training & eval pipeline | Anti-Leakage (25), Seeds/Versions (15), Sanity (20), Metrics (20), Checkpoints (20) | `96/100` | `100/100` | `+4` |
+| [B03](benchmarks/tasks/03-gamedev-architecture.md) | Frame-independent 2D action controller | Fixed-Step (25), FSM (25), Pool/GC (20), Boundaries (15), Harness (15) | `84/100` | `100/100` | `+16` |
+| [B04](benchmarks/tasks/04-srh-logical-blueprint.md) | Flash-sale SRH, HLD, ERD & sequences | SRH/NFR (20), HLD (20), ERD/Idx (25), Failure Seq (20), Validator (15) | `94/100` | `100/100` | `+6` |
+| **Total / Average** | **4 Multi-Domain Engineering Tasks** | **400-Point Rubric (`90.0` -> `98.0` avg)** | **`360/400`** | **`392/400`** | **`+32`** |
 
-Copy the complete scorecard template from [benchmarks/README.md](benchmarks/README.md) to record your model evaluations.
+Inspect full itemized scores, test logs, and methodology in [benchmarks/RESULTS.md](benchmarks/RESULTS.md) and reproduce with the starter fixtures in [benchmarks/fixtures/](benchmarks/fixtures/).
 
 ---
 
@@ -193,7 +194,11 @@ omniboost-antigravity/
 │   ├── check-stubs.mjs                    # Scans codebases for placeholders, empty catches & leaked secrets
 │   └── validate-diagrams.mjs              # Validates every Mermaid diagram block across all Markdown files
 ├── benchmarks/
-│   ├── README.md                          # Reproducible Baseline vs. OmniBoost scoring methodology & template
+│   ├── README.md                          # Reproducible Baseline vs. OmniBoost methodology, fixtures & verified summary
+│   ├── RESULTS.md                         # Full Gemini 4 Hydrogen A/B benchmark report, logs & rubric breakdown
+│   ├── fixtures/
+│   │   ├── task-01/                       # Zero-dependency Node.js 20+ ESM buggy SaaS API starter fixture
+│   │   └── task-02/                       # Deterministic 2,500-row imbalanced tabular fraud CSV starter fixture
 │   └── tasks/
 │       ├── 01-fullstack-saas-debug.md     # Full-stack SaaS RBAC + N+1 + race condition task & 100-pt rubric
 │       ├── 02-ml-training-pipeline.md     # Imbalanced ML training pipeline task & 100-pt rubric

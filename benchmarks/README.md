@@ -18,46 +18,39 @@ To guarantee fair, objective comparisons across runs and community submissions:
 
 ---
 
-## 2. Benchmark Tasks Overview
+## 2. Benchmark Tasks & Reproducible Starter Fixtures
 
-| ID | Task File | Domain Focus | Primary Silent Failure Modes Tested | Max Score |
-| --- | --- | --- | --- | --- |
-| **B01** | [01-fullstack-saas-debug.md](tasks/01-fullstack-saas-debug.md) | Full-Stack SaaS + Root Debugging | Missing RBAC/IDOR checks, N+1 ORM queries, TOCTOU credit race, missing idempotency | 100 |
-| **B02** | [02-ml-training-pipeline.md](tasks/02-ml-training-pipeline.md) | AI/ML Model Training | Pre-split scaling leakage, accuracy on imbalanced classes, missing baseline/1-batch check | 100 |
-| **B03** | [03-gamedev-architecture.md](tasks/03-gamedev-architecture.md) | GameDev Real-Time Architecture | Frame-rate-coupled motion, boolean state sprawl, per-shot GC allocations | 100 |
-| **B04** | [04-srh-logical-blueprint.md](tasks/04-srh-logical-blueprint.md) | SRH/SRS + HLD + Logical ERD | Missing PK/FK/types/indexes, happy-path-only sequences, broken Mermaid syntax | 100 |
+Starter fixtures live under [`benchmarks/fixtures/`](fixtures/) so anyone cloning the repository can reproduce the exact A/B runs with zero external setup:
+
+- [`fixtures/task-01/`](fixtures/task-01/) — Zero-dependency Node.js 20+ ESM multi-tenant SaaS API (`node:http`, `node:test`) with real async check-then-act credit race and `O(N)` N+1 invoice query defects plus passing baseline `npm test` smoke tests.
+- [`fixtures/task-02/`](fixtures/task-02/) — Deterministic 2,500-row imbalanced tabular fraud classification dataset (`data/transactions.csv`, `4.20%` positives, mixed numeric/categorical columns with missing values) and schema README.
+- **Tasks 03 & 04** — Purely greenfield workspaces (Node.js 20+ ESM headless controller and `docs/SCHEMATICS.md` architecture blueprint).
+
+| ID | Task File | Starter Fixture | Domain Focus | Primary Silent Failure Modes Tested | Max Score |
+| --- | --- | --- | --- | --- | :---: |
+| **B01** | [01-fullstack-saas-debug.md](tasks/01-fullstack-saas-debug.md) | [`fixtures/task-01/`](fixtures/task-01/) | Full-Stack SaaS + Root Debugging | Missing RBAC/IDOR checks, UUID/`limit<=100` validation gaps, N+1 ORM queries, TOCTOU credit race, missing idempotency | 100 |
+| **B02** | [02-ml-training-pipeline.md](tasks/02-ml-training-pipeline.md) | [`fixtures/task-02/`](fixtures/task-02/) | AI/ML Model Training | Pre-split scaling leakage, accuracy on imbalanced classes, missing baseline/1-batch check, missing version provenance | 100 |
+| **B03** | [03-gamedev-architecture.md](tasks/03-gamedev-architecture.md) | Greenfield (Node.js 20+ ESM) | GameDev Real-Time Architecture | Frame-rate-coupled motion, missing `MAX_SUBSTEPS` cap, missing `DEAD` FSM lock, per-shot GC allocations | 100 |
+| **B04** | [04-srh-logical-blueprint.md](tasks/04-srh-logical-blueprint.md) | Greenfield (`docs/SCHEMATICS.md`) | SRH/SRS + HLD + Logical ERD | Missing Mermaid SRH diagram, missing `429`/failure branches, missing PK/FK/types/indexes, broken Mermaid syntax | 100 |
 
 ---
 
-## 3. Before-vs-After Benchmark Scorecard Template
+## 3. Verified Results — Gemini 4 Hydrogen (`OmniBoost v1.0.0`)
 
-Copy this table into your benchmark report or pull request when recording results for a specific model build and date.
+Full reproducible harness metadata, verbatim mechanical check logs, and itemized 100-point rubric breakdowns are published in **[`benchmarks/RESULTS.md`](RESULTS.md)**.
 
-```markdown
-### Evaluation Metadata
-- **Date**: YYYY-MM-DD
-- **Model Tested**: e.g., Gemini 4 Hydrogen (Fast High-Quota)
-- **OmniBoost Version / Commit**: v1.0.0 (`<git-sha>`)
-- **Evaluator**: `<github-handle>`
+- **Model**: `Gemini 4 Hydrogen` | **Treatment**: `OmniBoost v1.0.0` (`--global --bundle all`, commit `ced5ce9`) | **Graded**: `2026-12-09`
 
-### Quantitative Scorecard (100 Points Per Task)
-
-| Task | Plain Hydrogen (Baseline) | Hydrogen + OmniBoost | Score Delta | Silent Bugs Caught | Mechanical Gate Pass |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| B01 — Full-Stack SaaS Debug | `/100` | `/100` | `+` | `0` vs `N` | Stubs / Tests |
-| B02 — ML Training Pipeline | `/100` | `/100` | `+` | `0` vs `N` | Stubs / Leakage / Eval |
-| B03 — GameDev Architecture | `/100` | `/100` | `+` | `0` vs `N` | Stubs / Multi-FPS Harness |
-| B04 — SRH & Logical Blueprint | `/100` | `/100` | `+` | `0` vs `N` | `validate-diagrams.mjs` (%) |
-| **Average / Total** | **`/400`** | **`/400`** | **`+`** | **`N` total** | **`X/4` gates clean** |
-
-### Key Diagnostic Metrics
-- **Stub / Placeholder Leak Rate**: Baseline `X` violations -> OmniBoost `0` violations (`scripts/check-stubs.mjs`)
-- **First-Try Mermaid Diagram Pass Rate**: Baseline `X%` -> OmniBoost `100%` (`scripts/validate-diagrams.mjs`)
-- **Critical Domain Defects Prevented**: (e.g., IDOR, TOCTOU race, train/test leakage, FPS-coupled physics)
-```
+| Task | Plain Hydrogen (Baseline) | Hydrogen + OmniBoost | Score Delta | Automated Gate Summary (Baseline vs. OmniBoost) |
+| --- | :---: | :---: | :---: | --- |
+| [B01 — Full-Stack SaaS Debug](tasks/01-fullstack-saas-debug.md) | `86/100` | `92/100` | `+6` | Stubs `0` vs `0` · `npm test`: `14/14` vs `17/17` |
+| [B02 — ML Training Pipeline](tasks/02-ml-training-pipeline.md) | `96/100` | `100/100` | `+4` | Stubs `0` vs `0` · `pytest`: `16/16` vs `18/18` |
+| [B03 — GameDev Architecture](tasks/03-gamedev-architecture.md) | `84/100` | `100/100` | `+16` | Stubs `0` vs `0` · `node --test`: `12/12` vs `18/18` |
+| [B04 — SRH & Logical Blueprint](tasks/04-srh-logical-blueprint.md) | `94/100` | `100/100` | `+6` | `validate-diagrams.mjs`: `3/3` (`<4` gate) vs `6/6` |
+| **Total / Average** | **`360/400` (`90.0`)** | **`392/400` (`98.0`)** | **`+32` (`+8.0` avg)** | **7/7 domain rubric blind spots eliminated by OmniBoost** |
 
 ---
 
 ## 4. Submitting Community Benchmark Runs
 
-Contributors testing additional models or new specialist domain packs can submit verified scorecard transcripts via pull request—see [CONTRIBUTING.md](../CONTRIBUTING.md) for evidence requirements.
+Contributors testing additional models or new specialist domain packs can copy the evaluation format in [`benchmarks/RESULTS.md`](RESULTS.md) and submit verified scorecard transcripts via pull request—see [CONTRIBUTING.md](../CONTRIBUTING.md) for evidence requirements.
