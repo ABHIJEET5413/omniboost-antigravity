@@ -1,5 +1,8 @@
 ---
 name: core-04-root-debugger
+category: 01-cognitive-core
+tags: [debugging, root-cause, reproduction, regression-tests, forensics]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Executes a strict scientific 5-step debugging loop (Reproduce, Hypothesize,
   Instrument/Isolate, Minimal Patch, Regression Test) to isolate and eliminate
@@ -10,8 +13,9 @@ description: >
   specs (use core-01-deep-architect), authoring Mermaid schematics or ERDs
   (use core-02-schematics-logical), building new planned features from scratch
   (use core-03-spec-builder), conducting general pre-handoff QA audits without a
-  failing symptom (use core-05-adversarial-qa), or updating session state
-  (use core-06-state-keeper).
+  failing symptom (use core-05-adversarial-qa), updating session state
+  (use core-06-state-keeper), routing tasks (use core-07-task-router), or
+  optimizing user prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 04 — Root Debugger

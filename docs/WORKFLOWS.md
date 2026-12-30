@@ -1,140 +1,126 @@
-# OmniBoost Copy-Paste Workflows
+# OmniBoost v2.0 Cross-Agent Copy-Paste Workflows
 
-Use these five ready-to-run prompt workflows inside Google Antigravity after installing OmniBoost (`node cli/install.mjs install --workspace --bundle all`). Each prompt invokes the exact Tier 1 stage sequence and Tier 2 specialist pack(s) needed so fast high-quota models stay disciplined from first turn to final verified handoff.
+Use these ready-to-run setup and prompt recipes across **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **GitHub Copilot**, and **ChatGPT Projects**. Always install a focused **Curated Bundle (`8–18` skills)** rather than loading all 202 skills at once.
 
 ---
 
-## Workflow 1: Greenfield Full-Stack SaaS Application
+## Part A: Platform-Specific Quick Workflows
 
-**Active Skills**: `core-01-deep-architect` -> `core-02-schematics-logical` -> `core-03-spec-builder` -> `core-05-adversarial-qa` -> `core-06-state-keeper` + `domain-fullstack`
-
+### 1. Google Antigravity (`--agent antigravity`)
+```bash
+node cli/install.mjs install --agent antigravity --workspace --bundle fullstack --with-agents
+node cli/install.mjs doctor --agent antigravity --workspace
+```
+**Starter Prompt**:
 ```text
-Follow the OmniBoost multi-role pipeline defined in AGENTS.md:
+Read AGENTS.md and activate core-07-task-router to verify our active bundle.
+Then run the Architect -> Schematic Modeler -> Spec Builder -> Adversarial Auditor pipeline for:
+<DESCRIBE FEATURE OR REPOSITORY GOAL>
+Verify docs/SCHEMATICS.md and final source files with `node cli/verify.mjs` before finishing.
+```
 
-1. Start in Architect mode (core-01-deep-architect) + domain-fullstack.
-   Inspect my workspace manifests first, then write docs/SPEC.md for:
-   <DESCRIBE YOUR APP, ROLES, CORE FLOWS, AND CONSTRAINTS HERE>
-   Include explicit assumptions, non-goals, >= 2 architectural alternatives with tradeoffs,
-   failure modes, and bounded milestones (<= 3 files per verification cycle).
+### 2. Claude Code (`--agent claude`)
+```bash
+node cli/install.mjs install --agent claude --workspace --bundle backend
+```
+*(Automatically generates `CLAUDE.md` + installs `.claude/skills/`.)*
+**Starter Prompt**:
+```text
+Follow CLAUDE.md and our installed .claude/skills/ bundle.
+1. Inspect workspace manifests first, then write docs/SPEC.md (core-01-deep-architect).
+2. Write docs/SCHEMATICS.md (core-02-schematics-logical) with 3NF Logical ERD and failure sequences.
+3. Implement milestones in <= 3-file atomic cycles with unit/integration tests (core-03-spec-builder).
+4. Audit diffs independently (core-05-adversarial-qa) and checkpoint PROJECT_STATE.md (< 120 lines).
+```
 
-2. Move to Schematic Modeler mode (core-02-schematics-logical).
-   Write docs/SCHEMATICS.md with an SRH/SRS hierarchy, HLD trust-boundary flowchart,
-   3NF Logical ERD (exact types, PK/FK/UK, query-driven indexes), and happy + failure
-   sequence diagrams. Run `node scripts/validate-diagrams.mjs --path docs/SCHEMATICS.md`
-   until exit code 0.
+### 3. Cursor (`--agent cursor`)
+```bash
+node cli/install.mjs install --agent cursor --workspace --bundle web-design
+```
+*(Automatically generates `.cursor/rules/omniboost.mdc` + installs `.cursor/skills/`.)*
+**Starter Prompt**:
+```text
+Follow .cursor/rules/omniboost.mdc and activate ui-design-system-tokens + ui-accessibility-wcag + ui-async-states-skeletons.
+Build <COMPONENT / DASHBOARD VIEW> using semantic light/dark CSS tokens (zero hardcoded hex),
+WCAG 2.2 AA keyboard navigation & focus management, and all 4 async states (loading/empty/error/data).
+Finish with strict typecheck, tests, and a core-05-adversarial-qa audit.
+```
 
-3. Execute milestones sequentially in Spec Builder mode (core-03-spec-builder) + domain-fullstack:
-   enforce schema-first validation, strict auth/RBAC on every mutating route, zero N+1 queries,
-   idempotent mutations, and 4-state accessible UI (loading/empty/error/data). Verify after
-   every <= 3 files edited.
-
-4. Finish in Adversarial Auditor mode (core-05-adversarial-qa) writing docs/AUDIT_REPORT.md
-   (run `node scripts/check-stubs.mjs`, linter, typecheck, and full tests), then update
-   PROJECT_STATE.md (< 120 lines) via core-06-state-keeper.
+### 4. ChatGPT Projects & Custom GPTs (Zero-CLI Export)
+1. Open [`exports/chatgpt/indie-saas-instructions.md`](../exports/chatgpt/indie-saas-instructions.md) (or generate any bundle with `node cli/install.mjs export --agent chatgpt --bundle <name> --out exports/chatgpt`).
+2. Paste `*-instructions.md` (`<= 7,500` chars) into **Project Instructions** and upload `*-knowledge-pack.md` into **Project Files**.
+3. **Starter Prompt**:
+```text
+Using our uploaded OmniBoost Knowledge Pack:
+Phase 1 (core-01-deep-architect + pm-mvp-scope-slicing): Cut this idea into a 3-week vertical MVP and write a crisp SPEC with explicit Non-Goals and tradeoffs:
+<DESCRIBE PRODUCT IDEA & CONSTRAINTS>
+Wait for my approval before proceeding to Phase 2 (core-02-schematics-logical).
 ```
 
 ---
 
-## Workflow 2: End-to-End ML Model Training & Evaluation Run
+## Part B: Five Proven Multi-Domain Engineering Pipelines
 
-**Active Skills**: `core-01-deep-architect` -> `core-02-schematics-logical` -> `core-03-spec-builder` -> `core-05-adversarial-qa` -> `core-06-state-keeper` + `domain-ml-training`
-
+### Workflow 1: Greenfield Full-Stack SaaS Application
+**Install**: `node cli/install.mjs install --workspace --bundle fullstack --with-agents`
 ```text
-Execute an anti-leakage ML training build using OmniBoost:
+Follow AGENTS.md:
+1. Architect (core-01-deep-architect): Inspect package manifests and write docs/SPEC.md for <APP GOAL>
+   with assumptions, non-goals, >= 2 tradeoffs, STRIDE risks, and <= 3-file milestones.
+2. Schematic Modeler (core-02-schematics-logical): Write docs/SCHEMATICS.md with SRH hierarchy,
+   trust-boundary HLD, 3NF Logical ERD (PK/FK/UK + indexes), and failure-path sequences.
+   Validate via `node cli/verify.mjs --path docs/SCHEMATICS.md`.
+3. Spec Builder (core-03-spec-builder + be-auth-rbac-abac + db-orm-hygiene-n-plus-one + fe-react-architecture):
+   Enforce schema-first validation, DB-backed RBAC, zero N+1 queries, idempotency, and 4-state accessible UI.
+4. Adversarial Auditor (core-05-adversarial-qa) -> docs/AUDIT_REPORT.md + PROJECT_STATE.md (< 120 lines).
+```
 
-1. Inspect my Python environment, GPU/CPU hardware, installed libraries, and dataset schema.
-   Write docs/SPEC.md (core-01-deep-architect + domain-ml-training) specifying split strategy
-   (stratified/group/chronological), target evaluation metrics (PR-AUC/F1/mAP/perplexity—never
-   blind accuracy on imbalanced classes), VRAM budget, and baseline floor.
-
-2. Write the end-to-end data & fit/transform isolation lineage diagram in docs/SCHEMATICS.md
-   (core-02-schematics-logical) and verify with `node scripts/validate-diagrams.mjs`.
-
-3. Implement the training & evaluation pipeline (core-03-spec-builder + domain-ml-training):
-   - Global deterministic RNG seeds + persisted config
+### Workflow 2: Anti-Leakage ML Training & Evaluation Pipeline
+**Install**: `node cli/install.mjs install --workspace --bundle ml --with-agents`
+```text
+Execute an anti-leakage ML build using core-01..06 + ml-anti-leakage-training + ml-pytorch-hf-lora-vram:
+1. Inspect Python environment, hardware VRAM/CPU, and dataset schema; write docs/SPEC.md defining
+   split strategy (stratified/group/chronological), target imbalanced metrics (PR-AUC/F1/MCC), and baseline.
+2. Implement pipeline in <= 3-file cycles:
+   - Global deterministic RNG seeds + persisted config/environment versions
    - Strict train/val/test split BEFORE any scaling, encoding, imputation, or resampling
-   - Simple interpretable baseline evaluated on the identical val split
-   - Mandatory 1-batch overfit sanity check before full training
-   - AMP mixed precision, gradient clipping (max_norm=1.0), NaN circuit breaker, atomic checkpoints
-
-4. Audit for silent data leakage, tensor graph leaks, and stubs (core-05-adversarial-qa),
-   record results in docs/AUDIT_REPORT.md, and checkpoint PROJECT_STATE.md (core-06-state-keeper).
+   - Interpretable baseline + mandatory 1-batch overfit sanity check before full training
+   - Mixed precision, gradient clipping, NaN circuit breaker, and atomic checkpoints
+3. Run adversarial leakage & stub audit (core-05-adversarial-qa + `node cli/verify.mjs`) and update PROJECT_STATE.md.
 ```
 
----
-
-## Workflow 3: Game Core Mechanics & Real-Time Simulation Build
-
-**Active Skills**: `core-01-deep-architect` -> `core-02-schematics-logical` -> `core-03-spec-builder` -> `core-05-adversarial-qa` -> `core-06-state-keeper` + `domain-gamedev`
-
+### Workflow 3: GitHub PR Security Review & CI/CD Hardening
+**Install**: `node cli/install.mjs install --workspace --bundle github-ops --with-agents`
 ```text
-Build this gameplay system using OmniBoost (domain-gamedev + Tier 1 core):
-
-Target Engine / Language: <Unity C# / Godot GDScript / Unreal C++ / Roblox Luau / Three.js / ESM>
-Gameplay Feature: <DESCRIBE CHARACTER CONTROLLER, COMBAT, PHYSICS, OR MULTIPLAYER MECHANIC>
-
-1. Write docs/SPEC.md (core-01-deep-architect) locking target frame budget (60/120 FPS),
-   fixed physics tick rate (dt = 1/60), server-authoritative vs client-cosmetic boundary,
-   and pool capacities.
-
-2. Write docs/SCHEMATICS.md (core-02-schematics-logical) with an explicit stateDiagram-v2
-   FSM and fixed-timestep ECS / netcode tick flowchart. Validate with
-   `node scripts/validate-diagrams.mjs`.
-
-3. Implement in bounded <= 3 file cycles (core-03-spec-builder + domain-gamedev):
-   - Separate input latching, fixed-timestep simulation (clamped accumulator), and render interpolation
-   - Explicit FSM enum/transitions (zero boolean flag sprawl)
-   - Fixed-capacity zero-allocation object pool for projectiles/VFX
-   - Headless multi-FPS determinism test proving 30/60/144 FPS yield identical displacement
-
-4. Run core-05-adversarial-qa + `node scripts/check-stubs.mjs`, write docs/AUDIT_REPORT.md,
-   and update PROJECT_STATE.md via core-06-state-keeper.
+Activate gh-pr-reviewer + gh-actions-cicd + gh-branch-protection-codeowners:
+1. Audit the current diff and .github/workflows/*.yml for pull_request_target secret leaks,
+   shell script injection, mutable @main/@vN tags, overly broad permissions, and missing timeouts/concurrency.
+2. Produce a severity-ranked review (Blocking / Non-Blocking / Nit) citing exact file:line locations.
+3. Patch workflow files using least-privilege permissions, env-bound inputs, and SHA-pinned actions,
+   then verify with `node cli/verify.mjs`.
 ```
 
----
-
-## Workflow 4: Scientific Production Bug Investigation
-
-**Active Skills**: `core-04-root-debugger` -> `core-05-adversarial-qa` + matching `domain-*` pack
-
+### Workflow 4: Scientific Production Bug Investigation (Fast Path)
+**Install**: `node cli/install.mjs install --workspace --bundle core` (+ matching domain skill via `add`)
 ```text
-Activate Root Debugger mode (core-04-root-debugger) with strict scientific discipline.
+Activate Root Debugger mode (core-04-root-debugger) for this failing symptom:
+<PASTE ERROR, STACK TRACE, OR FAILING COMMAND>
 
-Observed Symptom / Failing Command:
-<PASTE ERROR MESSAGE, STACK TRACE, OR FAILING BEHAVIOR>
-
-Rules you MUST enforce:
-1. Do NOT edit production source files until you execute a failing command or minimal
-   reproducer and observe the exact failure output.
-2. State 2–3 ranked, falsifiable hypotheses citing exact file:line suspects.
-3. Instrument and isolate until one single-sentence root cause is empirically proven.
-4. Apply the minimal root-cause patch (<= 3 files) and remove all temporary debug logs.
-5. Add a permanent automated regression test that fails without the patch and passes with it.
-6. Run core-05-adversarial-qa (`node scripts/check-stubs.mjs` + full test suite) and report
-   exact command exit codes.
+Non-negotiable rules:
+1. Do NOT edit production files until you execute a failing reproducer and record exact stderr/exit code.
+2. List 2-3 ranked falsifiable hypotheses citing file:line suspects.
+3. Instrument and isolate until ONE single-sentence root cause is empirically proven.
+4. Apply the minimal patch (<= 3 files), strip temporary debug logs, and add a permanent regression test.
+5. Run core-05-adversarial-qa + full test suite and report exact exit codes.
 ```
 
----
-
-## Workflow 5: Publication-Grade SRH / SRS + Logical Data Model Spec
-
-**Active Skills**: `core-01-deep-architect` -> `core-02-schematics-logical` -> `core-06-state-keeper`
-
+### Workflow 5: Real-Time Game Architecture & Multi-FPS Determinism
+**Install**: `node cli/install.mjs install --workspace --bundle gamedev --with-agents`
 ```text
-Activate Architect (core-01-deep-architect) followed by Schematic Modeler
-(core-02-schematics-logical) for:
-<DESCRIBE SYSTEM, SCALE TARGETS, AND COMPLIANCE/LATENCY CONSTRAINTS>
-
-Deliverables on disk:
-1. docs/SPEC.md: scope, non-goals, assumptions, >= 2 architectural options with weighted
-   tradeoff matrix, failure/rollback table, and atomic execution roadmap.
-2. docs/SCHEMATICS.md:
-   - Complete SRH/SRS hierarchy (numbered FR-xx, quantitative NFR-xx, actors, boundaries)
-   - High-Level System Schematic (balanced Mermaid flowchart subgraphs for trust zones)
-   - Normalized 3NF Logical Data Model (strict Mermaid erDiagram with SQL types, PK/FK/UK,
-     cardinality, 3NF normalization audit, and query-driven index table)
-   - Domain-specific flow diagrams (happy + failure/retry sequenceDiagram, ML lineage, or Game FSM)
-3. Execute `node scripts/validate-diagrams.mjs --path docs/SCHEMATICS.md` and repair any
-   syntax defect until exit code 0.
-4. Summarize locked decisions into PROJECT_STATE.md (< 120 lines) via core-06-state-keeper.
+Build <GAMEPLAY MECHANIC> for <Unity C# / Godot GDScript / Unreal C++ / Roblox Luau / Three.js / ESM>
+using core-01..06 + game-fixed-timestep-physics + game-fsm-behavior-trees + game-object-pooling-gc:
+1. Lock tick rate (dt = 1/60), spiral-of-death clamp (<= 0.25s, maxSubsteps <= 4), explicit FSM transitions
+   (including terminal DEAD state), and fixed-capacity zero-GC object pool sizes in docs/SPEC.md & docs/SCHEMATICS.md.
+2. Implement cleanly with decoupled input latching, fixed simulation, and render interpolation.
+3. Add a headless determinism harness proving identical displacement at 30/60/144 FPS and 0 pool reallocations.
 ```

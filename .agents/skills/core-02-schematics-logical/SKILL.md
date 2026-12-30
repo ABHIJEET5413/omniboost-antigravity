@@ -1,5 +1,8 @@
 ---
 name: core-02-schematics-logical
+category: 01-cognitive-core
+tags: [mermaid, erd, schematics, srh, architecture-diagrams]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Generates validated SRH/SRS blueprints, High-Level and Low-Level system
   schematics, normalized Logical Data Models (ERD), ML lineage graphs, and
@@ -10,7 +13,8 @@ description: >
   use when writing prose tradeoff specs without diagrams (use core-01-deep-architect),
   implementing source code (use core-03-spec-builder), debugging isolated crashes
   (use core-04-root-debugger), auditing code diffs (use core-05-adversarial-qa),
-  or updating compact session state (use core-06-state-keeper).
+  updating compact session state (use core-06-state-keeper), routing tasks
+  (use core-07-task-router), or optimizing prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 02 — Schematics & Logical Modeler

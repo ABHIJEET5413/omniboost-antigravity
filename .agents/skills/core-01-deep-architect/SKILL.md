@@ -1,5 +1,8 @@
 ---
 name: core-01-deep-architect
+category: 01-cognitive-core
+tags: [architecture, specification, tradeoffs, milestones, scoping]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Decomposes complex engineering problems into explicit constraints, assumptions,
   non-goals, architectural alternatives with tradeoffs, failure modes, and a
@@ -10,7 +13,8 @@ description: >
   drawing Mermaid schematics or ERDs (use core-02-schematics-logical), editing
   production source files (use core-03-spec-builder), isolating runtime bugs
   (use core-04-root-debugger), auditing completed diffs (use core-05-adversarial-qa),
-  or compacting session state (use core-06-state-keeper).
+  compacting session state (use core-06-state-keeper), routing skill bundles
+  (use core-07-task-router), or rewriting vague prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 01 — Deep Architect

@@ -1,5 +1,8 @@
 ---
 name: core-06-state-keeper
+category: 01-cognitive-core
+tags: [session-state, handoff, anti-drift, adr-log, continuity]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Maintains a compact, high-signal PROJECT_STATE.md ledger strictly capped under
   120 lines tracking completed milestones, active files, architecture decisions,
@@ -10,8 +13,9 @@ description: >
   specifications (use core-01-deep-architect), generating Mermaid diagrams
   (use core-02-schematics-logical), implementing source code
   (use core-03-spec-builder), diagnosing runtime failures
-  (use core-04-root-debugger), or performing pre-handoff code audits
-  (use core-05-adversarial-qa).
+  (use core-04-root-debugger), performing pre-handoff code audits
+  (use core-05-adversarial-qa), selecting domain bundles (use core-07-task-router),
+  or rewriting vague prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 06 — State Keeper

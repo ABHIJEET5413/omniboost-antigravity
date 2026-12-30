@@ -1,79 +1,91 @@
-# OmniBoost Multi-Role Persona Orchestrator
+# OmniBoost v2.0 — Universal Cross-Agent Orchestrator (`AGENTS.md`)
 
-OmniBoost transforms fast, high-quota coding models inside Google Antigravity into a disciplined engineering team by separating reasoning into **five structured operating modes**, backed by a persistent **State Keeper** and six on-demand **Tier 2 Specialist Domain Packs**.
+OmniBoost v2.0 is a zero-dependency, model-agnostic cognitive scaffolding and verification operating system designed to elevate **any everyday, fast, budget, or open-weight AI model** (Gemini Flash, GPT-4o-mini/o4-mini, Claude Haiku/Sonnet, DeepSeek, Qwen, Llama, etc.) to frontier engineering and product discipline across **every major AI agent platform** (Google Antigravity, Claude Code, OpenAI Codex CLI, Cursor, GitHub Copilot, Windsurf, ChatGPT Projects, and the universal `SKILL.md` standard).
 
-No single turn attempts to simultaneously design, diagram, code, debug, and self-approve a complex system. Instead, each mode reads the previous mode's verified disk artifact, applies its hard guardrails, writes its own inspectable artifact, and hands off cleanly.
+No single turn attempts to simultaneously design, diagram, code, debug, and self-approve complex work. Instead, every mode reads the prior mode's verified disk artifact, applies falsifiable guardrails, writes its own inspectable output, and passes mechanical verification before handoff.
 
 ---
 
-## 1. The Five Structured Agent Operating Modes
+## 1. Core Operating Pipeline (Tier 1 Cognitive Core)
 
 | Mode | Primary Skill | Input Artifacts | Mandatory Output Artifact | Exit Gate |
 | --- | --- | --- | --- | --- |
-| **1. Architect** | `core-01-deep-architect` | User request, repo manifests, existing docs | `docs/SPEC.md` | Assumptions, non-goals, >= 2 alternatives with tradeoffs, and phased build plan written |
-| **2. Schematic Modeler** | `core-02-schematics-logical` | `docs/SPEC.md` | `docs/SCHEMATICS.md` | SRH/SRS, HLD/LLD, Logical ERD (PK/FK/UK/types/indexes), failure sequences; `node scripts/validate-diagrams.mjs` exits 0 |
-| **3. Spec Builder** | `core-03-spec-builder` | `docs/SPEC.md`, `docs/SCHEMATICS.md`, matching Tier 2 pack | Production code + tests | Max 3 files edited per build/test cycle; zero stubs; real compiler/linter/test execution passes |
-| **4. Root Debugger** | `core-04-root-debugger` | Failing command, stack trace, or bug report | Minimal patch + regression test | Reproducer observed before editing; root cause isolated; regression test passes |
-| **5. Adversarial Auditor** | `core-05-adversarial-qa` | Diff, source tree, `docs/SPEC.md`, test output | `docs/AUDIT_REPORT.md` | `node scripts/check-stubs.mjs`, linters, tests, edge-case & security checks pass |
-
-### Cross-Session Continuity Layer
-- **State Keeper** (`core-06-state-keeper`): Invoked at the end of every completed phase to update `PROJECT_STATE.md` (strictly capped under 120 lines). Every fresh session reads `PROJECT_STATE.md` first before loading any other file so context restores in seconds with zero session drift.
-
----
-
-## 2. Deterministic Stage Handoff Pipeline
+| **0. Task Router** | `core-07-task-router` | User goal, repo manifests | Active bundle & skill plan | Selects <= 18 relevant skills; prevents context bloat |
+| **1. Architect** | `core-01-deep-architect` | User goal, manifests, existing docs | `docs/SPEC.md` | Explicit assumptions, non-goals, >= 2 tradeoffs, atomic milestones |
+| **2. Schematic Modeler** | `core-02-schematics-logical` | `docs/SPEC.md` | `docs/SCHEMATICS.md` | SRH/SRS, HLD/LLD, 3NF Logical ERD, failure sequences; diagram validator exits `0` |
+| **3. Spec Builder** | `core-03-spec-builder` | `docs/SPEC.md`, `docs/SCHEMATICS.md`, active domain skills | Production code + tests | Max 3 files changed per build/test cycle; zero stubs; tests pass |
+| **4. Root Debugger** | `core-04-root-debugger` | Failing command, stack trace, bug report | Minimal patch + regression test | Reproducer observed before editing; root cause proven; regression passes |
+| **5. Adversarial Auditor** | `core-05-adversarial-qa` | Diff, source tree, `docs/SPEC.md`, test logs | `docs/AUDIT_REPORT.md` | `cli/verify.mjs`, linters, tests, boundary & security checks pass |
+| **6. State Keeper** | `core-06-state-keeper` | Completed phase artifacts & command results | `PROJECT_STATE.md` (< 120 lines) | Compact resumption ledger preventing multi-session drift |
+| **7. Prompt Optimizer** | `core-08-prompt-optimizer` | Ambiguous prompt or repetitive workflow | Structured prompt spec | Eliminates underspecified prompts & silent assumptions |
 
 ```mermaid
 flowchart LR
-    U["User Goal"] --> A["1. Architect<br/>core-01-deep-architect"]
-    A -->|"writes docs/SPEC.md"| M["2. Schematic Modeler<br/>core-02-schematics-logical"]
-    M -->|"writes docs/SCHEMATICS.md<br/>validate-diagrams.mjs = 0"| B["3. Spec Builder<br/>core-03-spec-builder"]
-    B -->|"atomic 1-3 file cycles"| D["4. Root Debugger<br/>core-04-root-debugger"]
-    D -->|"minimal patch + regression test"| B
+    U["User Goal"] --> R["0. Task Router<br/>core-07-task-router"]
+    R --> A["1. Architect<br/>core-01-deep-architect"]
+    A -->|"docs/SPEC.md"| M["2. Schematic Modeler<br/>core-02-schematics-logical"]
+    M -->|"docs/SCHEMATICS.md"| B["3. Spec Builder<br/>core-03-spec-builder"]
+    B -->|"atomic <= 3 file cycles"| D["4. Root Debugger<br/>core-04-root-debugger"]
+    D -->|"minimal patch + regression"| B
     B -->|"milestone complete"| Q["5. Adversarial Auditor<br/>core-05-adversarial-qa"]
     Q -->|"defects found"| D
-    Q -->|"writes docs/AUDIT_REPORT.md<br/>all gates pass"| S["State Keeper<br/>core-06-state-keeper"]
-    S -->|"updates PROJECT_STATE.md"| Done["Verified Handoff"]
+    Q -->|"docs/AUDIT_REPORT.md"| S["6. State Keeper<br/>core-06-state-keeper"]
+    S -->|"PROJECT_STATE.md"| Done["Verified Handoff"]
 ```
 
-### Handoff Rules (Non-Negotiable)
-1. **No Mode Skipping on Complex Work**: Any task touching more than 3 files, modifying a database schema, introducing a new service/pipeline, or building a greenfield feature MUST run Mode 1 -> Mode 2 -> Mode 3 -> Mode 5.
-2. **Scoped Fast-Path for Small Bugs**: Isolated single-module defects that do not alter architecture or data models enter directly at **Mode 4 (Root Debugger)**, then pass through **Mode 5 (Adversarial Auditor)** before handoff.
-3. **Artifact-First Memory**: Decisions made only in chat decay across long sessions. Every architectural choice, entity definition, and audit verdict must be committed to its markdown artifact (`docs/SPEC.md`, `docs/SCHEMATICS.md`, `docs/AUDIT_REPORT.md`, `PROJECT_STATE.md`).
-4. **Fresh Adversarial Framing**: When switching from **Spec Builder** to **Adversarial Auditor**, treat the freshly written code as untrusted third-party input. Actively attempt to break assumptions with boundary inputs, concurrency checks, and `scripts/check-stubs.mjs`.
+---
+
+## 2. Anti-Bloat 3-Tier Progressive Loading Contract
+
+OmniBoost ships **202 distinct skills across 20 categories** under `skills/<category>/<skill-id>/`, while keeping active agent context lean:
+
+1. **Tier 0 — Catalog & Surgical Discovery**: Browse `CATALOG.md` or run `node cli/install.mjs search <query>` to locate exact specialist skills without loading them into context.
+2. **Tier 1 — Curated Active Bundle (8–18 Skills Max)**: Install one curated role bundle (`--bundle fullstack`, `--bundle ml`, `--bundle devops`, etc.) or add single skills (`node cli/install.mjs add <skill-id>`). Never dump all 202 skills into one active agent context at once.
+3. **Tier 2 — On-Demand `references/` & `examples/`**: Every `SKILL.md` is capped at `<= 160` lines. Deep playbooks in `references/` and walkthroughs in `examples/` load strictly on demand after a skill activates.
 
 ---
 
-## 3. Tier 2 Specialist Domain Routing Contract
+## 3. Twenty-Category Specialist Routing Map
 
-Tier 1 core skills govern *how* the agent thinks and verifies. Tier 2 domain packs govern *domain-specific physics, security, data integrity, and framework correctness*. Tier 2 packs remain dormant until a task matches their explicit activation scope, then load alongside the active Tier 1 mode.
-
-| Task Signal / File Footprint | Active Tier 2 Pack | Primary Guardrails Injected | Explicit Exclusions |
+| Category | Directory | Curated Bundle(s) | Scope |
 | --- | --- | --- | --- |
-| Web frontend/backend, REST/GraphQL APIs, Next.js/Express/FastAPI, RBAC, web DB migrations | `domain-fullstack` | OpenAPI/Zod/Pydantic schemas, auth/RBAC on mutating routes, N+1 prevention, UI loading/empty/error states | Not for ML training loops, native mobile shells, or standalone data warehouses |
-| PyTorch/HF/scikit-learn training, LoRA/QLoRA fine-tuning, dataset splits, eval metrics, VRAM | `domain-ml-training` | Split-before-fit anti-leakage, fixed RNG seeds, 1-batch overfit check, F1/PR-AUC/mAP/perplexity, checkpoints | Not for generic web APIs or SQL ETL warehouses without model training |
-| Unity, Godot, Unreal, Roblox Luau, Three.js/WebGL, physics loops, shaders, ECS, multiplayer ticks | `domain-gamedev` | Fixed-timestep physics (`deltaTime`), explicit FSMs, object pooling, server-authoritative validation | Not for standard DOM business apps or backend ETL pipelines |
-| Microservices, Docker, Kubernetes, queues, Redis caches, CI/CD, OpenTelemetry, concurrency | `domain-systems-devops` | Backoff with jitter, circuit breakers, non-root pinned containers, health probes, graceful shutdown | Not for frontend UI layout, game physics loops, or ML feature engineering |
-| React Native, Flutter, Swift/iOS, Kotlin/Android, Electron, Tauri, offline-first local DB | `domain-mobile-desktop` | Main/UI thread non-blocking, offline sync conflict resolution, Keychain/Keystore secrets, lifecycle suspension | Not for browser-only web apps or server-side Kubernetes infrastructure |
-| SQL/dbt/Airflow ETL pipelines, warehouse schemas, OWASP Top 10 reviews, STRIDE threat models | `domain-data-security` | Idempotent partition-safe ETL, parameterized SQL, OWASP Top 10 checks, least-privilege IAM/CORS, STRIDE | Not for UI rendering, game engines, or PyTorch training loops |
+| 01 Cognitive Core | `skills/01-cognitive-core/` | `core` (always included) | Planning, diagrams, spec-locked coding, debugging, QA, state, routing |
+| 02 GitHub & Git Ops | `skills/02-github-git-ops/` | `github-ops`, `git-maintainer` | PR reviews, Actions CI/CD, releases, conflicts, bisect, monorepos |
+| 03 Web Design & UI/UX | `skills/03-web-design-uiux/` | `web-design`, `fullstack` | Tokens, responsive grids, WCAG a11y, motion, forms, dashboards |
+| 04 Frontend Web | `skills/04-frontend-web/` | `frontend`, `fullstack` | React, Next.js, Vue, Svelte, TypeScript, state, CWV, PWA, Vite |
+| 05 Backend & APIs | `skills/05-backend-apis/` | `backend`, `fullstack` | REST/OpenAPI, GraphQL, gRPC/tRPC, RBAC, webhooks, billing, Redis |
+| 06 Databases & Storage | `skills/06-databases-storage/` | `databases` | Postgres indexing, query plans, migrations, NoSQL, vectors, DR |
+| 07 Testing & QA | `skills/07-testing-qa/` | `qa-testing` | Unit, contract, Playwright/Cypress E2E, load, fuzz, flaky forensics |
+| 08 AI, ML & LLM | `skills/08-ai-ml-llm/` | `ml`, `ai-agents` | Anti-leakage training, LoRA/VRAM, RAG, evals, agents, guardrails |
+| 09 Data Engineering | `skills/09-data-engineering/` | `data` | Idempotent SQL ETL, dbt, Airflow/Dagster, Spark/Polars, Kafka, A/B |
+| 10 DevOps & Cloud | `skills/10-devops-cloud/` | `devops` | Hardened Docker, K8s probes, Terraform, IAM, OTel, FinOps, secrets |
+| 11 Security & AppSec | `skills/11-security-appsec/` | `security` | OWASP Top 10, STRIDE, SBOM, OAuth2/JWT, XSS/SSRF, cryptography |
+| 12 Mobile & Desktop | `skills/12-mobile-desktop/` | `mobile` | React Native, Flutter, SwiftUI, Compose, Electron, Tauri, offline sync |
+| 13 GameDev & 3D | `skills/13-gamedev-3d/` | `gamedev` | Fixed timestep, FSM/BT, pooling, Unity, Godot, Unreal, Roblox, Three.js |
+| 14 Systems, CLI & IoT | `skills/14-systems-cli-iot/` | `systems-iot` | Rust, C++, Go concurrency, zero-dep CLIs, MCU/RTOS, binary protocols |
+| 15 Web3 & Contracts | `skills/15-web3-contracts/` | `web3` | Solidity CEI, Foundry invariant fuzzing, gas, audits, RPC resilience |
+| 16 Docs & Architecture | `skills/16-docs-architecture/` | `docs-arch` | RFCs/ADRs, OpenAPI SDK docs, Mermaid, onboarding, capstone reports |
+| 17 Product & Strategy | `skills/17-product-strategy/` | `product` | PRDs, MVP slicing, risk registers, teardowns, KPI trees, postmortems |
+| 18 Growth, SEO & Content | `skills/18-growth-seo-content/` | `growth-seo` | Technical SEO, landing copy, DevRel launches, funnels, CRO, voice |
+| 19 Algorithms & Math | `skills/19-algorithms-math/` | `algorithms` | Complexity budgets, DP/graphs, stress oracles, SciPy stability, ReDoS |
+| 20 Productivity & Career | `skills/20-productivity-career/` | `productivity` | Legacy refactoring, archaeology, resumes, interviews, active recall |
 
-### Multi-Domain Conflict Resolution Protocol
-When a project spans two domains (for example, a full-stack web app with an ML inference worker, or a web SaaS app undergoing an OWASP/STRIDE security audit):
-1. **Select one Primary Pack per file being edited**: Edit API/UI files under `domain-fullstack`, edit `train.py`/eval scripts under `domain-ml-training`, edit `Dockerfile`/K8s manifests under `domain-systems-devops`, and edit ETL/threat-model artifacts under `domain-data-security`.
-2. **Strictest Guardrail Wins on Overlap**: If two active packs touch the same boundary (e.g., an API route carrying SQL queries), apply the stricter rule from both packs (schema validation + RBAC from `domain-fullstack` AND parameterized queries + OWASP/STRIDE check from `domain-data-security`).
-3. **Lazy-Load `references/` Only on Activation**: Never dump all six Tier 2 `references/` folders into context at once. Load only the specific reference playbook required for the current milestone.
+### Multi-Skill Conflict Resolution
+1. Select **one primary domain skill per file** being authored or audited.
+2. When two active skills overlap on a boundary (e.g., API handler + SQL query), the **strictest guardrail wins** (schema validation + RBAC AND parameterized SQL + OWASP check).
 
 ---
 
-## 4. Verification Contract Before Final Handoff
+## 4. Non-Negotiable Verification Gate Before Handoff
 
-No agent mode may declare a task finished on subjective confidence. Before handoff, run the relevant mechanical checks from the repository root:
+Never declare work complete on subjective confidence. Run mechanical checks and record verbatim exit codes:
 
 ```bash
-node scripts/validate-skills.mjs          # Verify skill frontmatter, line caps, and links
-node scripts/check-trigger-overlap.mjs    # Verify zero ambiguous skill trigger collisions
-node scripts/validate-diagrams.mjs        # Verify every Mermaid diagram compiles cleanly
-node scripts/check-stubs.mjs              # Verify zero placeholders, empty catches, or secrets
+node cli/verify.mjs                       # Portable verifier (Mermaid syntax + stubs/secrets)
+node scripts/validate-skills.mjs          # Frontmatter, line caps, sections, refs/examples, links
+node scripts/check-trigger-overlap.mjs    # Category + bundle trigger collision audit
+node scripts/check-uniqueness.mjs         # Anti-slop shingle similarity & hollow-filler gate
+node scripts/validate-diagrams.mjs        # Mermaid syntax & balance verification
+node scripts/check-stubs.mjs              # Stub, empty-catch & secret leak scan
+node scripts/build-registry.mjs --check   # Verify registry.json & CATALOG.md match disk
 ```
-
-For application codebases, additionally run the project's real build, typecheck, linter, and test suite and record verbatim exit codes in `docs/AUDIT_REPORT.md` and `PROJECT_STATE.md`.

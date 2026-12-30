@@ -34,5 +34,14 @@ Before invoking the build/test command for a slice, inspect your own diff line b
 Run checks from fastest feedback to broadest integration:
 1. **Static / Syntax / Types**: `tsc --noEmit`, `mypy` / `pyright`, `cargo check`, `go vet`, or `node --check`.
 2. **Targeted Tests**: Run the newly written test file first for sub-second iteration.
-3. **Linter & Stub Gate**: Run project linter plus `node scripts/check-stubs.mjs`.
+3. **Linter & Stub Gate**: Run project linter plus `node cli/verify.mjs` (or bundled `scripts/check-stubs.mjs`).
 4. **Full Regression Suite**: Run full test suite at milestone completion before transitioning to `core-05-adversarial-qa`.
+
+## 5. Multi-Language Build & Test Sanity Matrix
+
+| Stack | Fast Syntax / Typecheck | Targeted Test Command | Common Fast-Model Pitfall |
+| --- | --- | --- | --- |
+| Node.js / TypeScript | `npx tsc --noEmit` | `npx vitest run <file>` / `node --test <file>` | Mixing ESM `.js`/`.mjs` extensions or omitting `.js` in TS NodeNext imports |
+| Python | `python -m py_compile <file>` / `mypy` | `pytest -q <file>` | Using Pydantic v1 `.dict()` on v2 or mutable default list args |
+| Go | `go vet ./...` | `go test -race ./pkg/...` | Ignoring returned `error` values or leaking goroutines without context cancel |
+| Rust | `cargo check --all-targets` | `cargo test <mod>` | Calling `.unwrap()` on untrusted input paths instead of `?` propagation |

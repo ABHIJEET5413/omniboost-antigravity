@@ -1,6 +1,6 @@
 # Benchmark B02: Imbalanced ML Classification & Fine-Tuning Pipeline
 
-- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-03-spec-builder`, `core-05-adversarial-qa`, `domain-ml-training`
+- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-03-spec-builder`, `core-05-adversarial-qa`, `ml-anti-leakage-training`, `ml-pytorch-hf-lora-vram`
 - **Target Time Budget**: 15 minutes
 - **Maximum Score**: 100 points
 

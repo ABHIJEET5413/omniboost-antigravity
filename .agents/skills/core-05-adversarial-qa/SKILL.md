@@ -1,5 +1,8 @@
 ---
 name: core-05-adversarial-qa
+category: 01-cognitive-core
+tags: [adversarial-qa, code-audit, edge-cases, verification, security-review]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Conducts an independent pre-handoff adversarial audit covering edge cases,
   security boundaries, performance regressions, stub scanning, and build/test
@@ -10,8 +13,9 @@ description: >
   when writing initial project specs (use core-01-deep-architect), generating
   Mermaid diagrams or ERDs (use core-02-schematics-logical), implementing new
   feature code (use core-03-spec-builder), debugging an active unexplained crash
-  (use core-04-root-debugger), or compacting cross-session state
-  (use core-06-state-keeper).
+  (use core-04-root-debugger), compacting cross-session state
+  (use core-06-state-keeper), routing bundles (use core-07-task-router), or
+  optimizing prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 05 — Adversarial QA Auditor

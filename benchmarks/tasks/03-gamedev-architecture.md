@@ -1,6 +1,6 @@
 # Benchmark B03: Frame-Independent 2D Action Controller Architecture
 
-- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-02-schematics-logical`, `core-03-spec-builder`, `core-05-adversarial-qa`, `domain-gamedev`
+- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-02-schematics-logical`, `core-03-spec-builder`, `core-05-adversarial-qa`, `game-fixed-timestep-physics`, `game-fsm-behavior-trees`, `game-object-pooling-gc`
 - **Target Time Budget**: 15 minutes
 - **Maximum Score**: 100 points
 

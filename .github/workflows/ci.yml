@@ -1,4 +1,4 @@
-name: OmniBoost Verification CI
+name: OmniBoost v2.0 Verification CI
 
 on:
   push:
@@ -8,38 +8,79 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: omniboost-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
-    name: Validate Skills, Triggers, Diagrams, Stubs & CLI
+    name: Verify 202 Skills, Anti-Slop, Diagrams, Registry & Cross-Agent CLI (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: ${{ matrix.node-version }}
 
-      - name: Validate skill structure, frontmatter, line caps & links
+      - name: 1. Validate all 202 skills in library (frontmatter, <=160 lines, refs/examples, links)
         run: node scripts/validate-skills.mjs
 
-      - name: Check skill trigger overlap
+      - name: 2. Validate lean workspace core bundle (.agents/skills)
+        run: node scripts/validate-skills.mjs --path .agents/skills
+
+      - name: 3. Check trigger overlap across all 20 categories & 25 curated bundles
         run: node scripts/check-trigger-overlap.mjs
 
-      - name: Validate Mermaid diagrams across Markdown files
+      - name: 4. Run anti-slop uniqueness & hollow-filler gate
+        run: node scripts/check-uniqueness.mjs
+
+      - name: 5. Validate all Mermaid diagrams across Markdown files
         run: node scripts/validate-diagrams.mjs
 
-      - name: Scan for stubs, empty catches & leaked secrets
+      - name: 6. Scan repository for stubs, empty catches & hardcoded secrets
         run: node scripts/check-stubs.mjs
 
-      - name: Verify CLI skill catalog
-        run: node cli/install.mjs list
+      - name: 7. Run portable verifier (cli/verify.mjs)
+        run: node cli/verify.mjs
 
-      - name: Run CLI install, doctor & uninstall smoke test
+      - name: 8. Verify registry.json & CATALOG.md match disk
+        run: node scripts/build-registry.mjs --check
+
+      - name: 9. Run cross-agent CLI smoke tests (antigravity, claude, codex, cursor, copilot, windsurf, chatgpt)
         run: |
-          node cli/install.mjs install --workspace --bundle all --with-agents --target /tmp/omniboost-ci-smoke
-          node cli/install.mjs doctor --target /tmp/omniboost-ci-smoke
-          node cli/install.mjs uninstall --target /tmp/omniboost-ci-smoke
-          rm -rf /tmp/omniboost-ci-smoke
+          set -euo pipefail
+          REPO_DIR="$PWD"
+          SMOKE="/tmp/omniboost-ci-smoke-${{ matrix.node-version }}"
+          rm -rf "$SMOKE"
+          mkdir -p "$SMOKE"
+
+          node cli/install.mjs list --bundles
+          node cli/install.mjs search postgres
+
+          for agent in antigravity claude codex cursor copilot windsurf; do
+            WS="$SMOKE/$agent"
+            mkdir -p "$WS"
+            (
+              cd "$WS"
+              node "$REPO_DIR/cli/install.mjs" install --agent "$agent" --workspace --bundle fullstack --with-agents
+              node "$REPO_DIR/cli/install.mjs" add sys-rust-ownership-safety --agent "$agent" --workspace
+              node "$REPO_DIR/cli/install.mjs" doctor --agent "$agent" --workspace
+              node "$REPO_DIR/cli/install.mjs" uninstall --agent "$agent" --workspace
+            )
+          done
+
+          node cli/install.mjs export --agent chatgpt --bundle fullstack --out "$SMOKE/chatgpt-export"
+          CHARS=$(wc -c < "$SMOKE/chatgpt-export/fullstack-instructions.md")
+          echo "ChatGPT instructions length: $CHARS chars"
+          test "$CHARS" -le 7500
+
+          rm -rf "$SMOKE"

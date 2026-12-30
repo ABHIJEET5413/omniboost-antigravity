@@ -1,49 +1,54 @@
-# Contributing to OmniBoost
+# Contributing to OmniBoost v2.0
 
-Thank you for helping elevate fast, high-quota coding models across every engineering discipline! OmniBoost welcomes pull requests for **new Tier 2 specialist domain packs**, **deeper reference playbooks**, **worked examples**, **benchmark scorecards**, and **verification improvements**.
+Thank you for helping elevate everyday, fast, budget, and open-weight AI models across every coding and product discipline! OmniBoost welcomes pull requests for **new specialist skills**, **deeper reference playbooks**, **worked examples**, **cross-model benchmark scorecards**, and **cross-agent CLI enhancements**.
 
 ---
 
 ## 1. Contribution Types
 
-1. **New Tier 2 Specialist Domain Packs** (`.agents/skills/domain-<slug>/`):
+1. **New Specialist Skills** (`skills/<category>/<skill-id>/`):
    - Follow the 5-minute blueprint in [docs/CREATING-DOMAIN-PACKS.md](docs/CREATING-DOMAIN-PACKS.md).
-   - Keep `SKILL.md` strictly **<= 160 lines** with crisp `Use when...` and `Do not use when...` trigger boundaries.
-2. **Enhanced Playbooks & Worked Examples**:
-   - Expand `references/` checklists or add realistic `Input -> Frontier-Grade Output` walkthroughs inside `examples/` for existing Tier 1 or Tier 2 skills.
-   - Ensure all code blocks are complete (zero placeholders or empty catches) and all Mermaid diagrams pass `scripts/validate-diagrams.mjs`.
-3. **New Benchmark Tasks & Community Scorecards**:
-   - Add new 100-point benchmark tasks in `benchmarks/tasks/` following the format in [benchmarks/README.md](benchmarks/README.md), or submit reproducible Baseline vs. OmniBoost evaluation scorecards.
-4. **CLI & Verification Engine Improvements**:
+   - Keep `SKILL.md` strictly **`<= 160` lines** with valid v2 frontmatter (`name`, `category`, `tags`, `compatible_agents`, `Use when...` + `Do not use when...`).
+   - Include substantive `references/` (`>= 30` substantive lines) and `examples/` (`>= 35` substantive lines) with zero boilerplate or copy-paste overlap.
+2. **Curated Bundle & Catalog Updates**:
+   - Keep every curated role bundle in `scripts/catalog-config.mjs` strictly between **8 and 18 active skills** (anti-bloat rule).
+   - Keep `.agents/skills/` strictly scoped to the lean 8-skill `01-cognitive-core` workspace bundle.
+   - Regenerate `registry.json` and `CATALOG.md` via `node scripts/build-registry.mjs`.
+3. **Cross-Model Benchmark Scorecards (`B01–B06`)**:
+   - Submit reproducible Baseline vs. OmniBoost v2.0 runs across Gemini Flash, GPT-4o-mini/o4-mini, Claude Haiku/Sonnet, DeepSeek, Qwen, or Llama following [benchmarks/README.md](benchmarks/README.md).
+4. **CLI & Verification Tooling**:
    - Maintain **zero external npm dependencies** (pure Node.js 20+ ESM built-in modules only) across `cli/` and `scripts/`.
 
 ---
 
-## 2. Local Development & Verification Workflow
+## 2. Mandatory Local Verification Suite (All Must Exit `0`)
 
-Clone the repository and run the full automated verification suite locally before opening a PR:
+Run every verification gate locally before opening a pull request:
 
 ```bash
-# 1. Verify frontmatter, <= 160 line caps, required sections, references/examples & links
-node scripts/validate-skills.mjs
+# 1. Regenerate registry.json & CATALOG.md and verify sync
+node scripts/build-registry.mjs
+node scripts/build-registry.mjs --check
 
-# 2. Verify zero ambiguous skill trigger collisions across all installed skills
+# 2. Validate all 202+ skills in library AND lean .agents/skills core bundle
+node scripts/validate-skills.mjs
+node scripts/validate-skills.mjs --path .agents/skills
+
+# 3. Verify zero ambiguous trigger collisions across all categories & bundles
 node scripts/check-trigger-overlap.mjs
 
-# 3. Verify every Mermaid diagram across all Markdown files compiles cleanly
+# 4. Run anti-slop uniqueness gate (shingle overlap <= 45%, zero hollow filler)
+node scripts/check-uniqueness.mjs
+
+# 5. Validate all Mermaid diagrams & scan for stubs/empty catches/leaked secrets
 node scripts/validate-diagrams.mjs
-
-# 4. Verify zero stub comments, placeholders, empty catches, or leaked secrets
 node scripts/check-stubs.mjs
+node cli/verify.mjs
 
-# 5. Verify zero-dependency CLI catalog, install, doctor & uninstall lifecycle
-node cli/install.mjs list
-node cli/install.mjs install --workspace --bundle all --target /tmp/omniboost-pr-check
-node cli/install.mjs doctor --target /tmp/omniboost-pr-check
-node cli/install.mjs uninstall --target /tmp/omniboost-pr-check
+# 6. Verify zero-dependency CLI catalog, search, install, doctor, export & uninstall
+node cli/install.mjs list --bundles
+node cli/install.mjs search postgres
 ```
-
-Remove `/tmp/omniboost-pr-check` after confirming exit code `0` on every command.
 
 ---
 
@@ -51,15 +56,15 @@ Remove `/tmp/omniboost-pr-check` after confirming exit code `0` on every command
 
 Before requesting review, confirm every item below:
 
-- [ ] Every new or modified `SKILL.md` is strictly **<= 160 lines** with exact folder-to-`name` match.
-- [ ] Frontmatter `description` includes explicit `Use when...` activation triggers AND explicit `Do not use when...` exclusions.
-- [ ] Every skill folder has non-empty `references/` and `examples/` directories linked cleanly from `SKILL.md`.
-- [ ] All five verification commands (`validate-skills`, `check-trigger-overlap`, `validate-diagrams`, `check-stubs`, and `cli/install.mjs` smoke cycle) exit with status `0`.
+- [ ] Every new or modified `SKILL.md` is strictly **`<= 160` lines** with exact folder-to-`name` match, `category`, `tags`, `compatible_agents`, and both `Use when...` / `Do not use when...` clauses.
+- [ ] Every skill folder contains substantive `references/` (`>= 30` lines) and `examples/` (`>= 35` lines) linked cleanly from `SKILL.md`.
+- [ ] All 6 scripts (`validate-skills`, `check-trigger-overlap`, `check-uniqueness`, `validate-diagrams`, `check-stubs`, `build-registry --check`) plus `cli/verify.mjs` exit `0`.
 - [ ] Zero external npm dependencies added to `cli/` or `scripts/`.
-- [ ] If adding a new official bundle, updated `cli/install.mjs`, `AGENTS.md`, and `README.md` so documentation matches repository structure verbatim.
+- [ ] Zero deprecated single-vendor model branding introduced (keep OmniBoost 100% model-agnostic).
+- [ ] No temporary test folders or `.env` files left untracked in the repository.
 
 ---
 
-## 4. Code of Conduct & License
+## 4. License
 
-All contributions are licensed under the repository's [MIT License](LICENSE). Be constructive, cite verifiable evidence in technical discussions, and prioritize measurable reliability over vague prose.
+All contributions are licensed under the repository's [MIT License](LICENSE).

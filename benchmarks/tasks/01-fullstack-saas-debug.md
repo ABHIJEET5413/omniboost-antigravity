@@ -1,6 +1,6 @@
 # Benchmark B01: Full-Stack SaaS Billing Endpoint + N+1 & Race-Condition Fix
 
-- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-03-spec-builder`, `core-04-root-debugger`, `core-05-adversarial-qa`, `domain-fullstack`
+- **Active OmniBoost Skills Tested**: `core-01-deep-architect`, `core-03-spec-builder`, `core-04-root-debugger`, `core-05-adversarial-qa`, `be-auth-rbac-abac`, `be-rest-openapi-contracts`, `db-orm-hygiene-n-plus-one`
 - **Target Time Budget**: 15 minutes
 - **Maximum Score**: 100 points
 

@@ -1,5 +1,8 @@
 ---
 name: core-03-spec-builder
+category: 01-cognitive-core
+tags: [implementation, atomic-commits, zero-stubs, spec-driven, unit-tests]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
 description: >
   Executes atomic, zero-stub, spec-locked code implementation across any
   programming language or stack tied directly to approved milestones in
@@ -10,8 +13,9 @@ description: >
   scoping initial architecture specs (use core-01-deep-architect), generating
   Mermaid diagrams or ERDs (use core-02-schematics-logical), diagnosing unknown
   runtime bugs or failing tests (use core-04-root-debugger), running independent
-  pre-handoff QA audits (use core-05-adversarial-qa), or summarizing session
-  state (use core-06-state-keeper).
+  pre-handoff QA audits (use core-05-adversarial-qa), summarizing session state
+  (use core-06-state-keeper), selecting skill bundles (use core-07-task-router),
+  or refining ambiguous prompts (use core-08-prompt-optimizer).
 ---
 
 # Core 03 — Spec Builder

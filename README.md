@@ -1,219 +1,211 @@
-# OmniBoost for Google Antigravity
+# OmniBoost v2.0 — The Universal Cross-Agent Skill OS
 
-**A zero-dependency, 2-tier cognitive scaffolding and mechanical verification skill suite that elevates fast, high-quota coding models (e.g., Gemini 4 Hydrogen) to frontier-grade engineering discipline across every technical domain.**
+**A zero-dependency, model-agnostic, 202-skill cognitive scaffolding and mechanical verification platform that elevates any everyday, fast, budget, or open-weight AI model (Gemini Flash, GPT-4o-mini/o4-mini, Claude Haiku/Sonnet, DeepSeek, Qwen, Llama) to frontier engineering and product discipline across every major AI agent platform.**
 
 [![Runtime: Node.js 20+ ESM](https://img.shields.io/badge/Runtime-Node.js%2020%2B%20ESM-339933)]()
 [![Dependencies: Zero](https://img.shields.io/badge/External%20Dependencies-Zero-007ec6)]()
-[![Skills: 6 Core + 6 Domain](https://img.shields.io/badge/Skills-6%20Core%20%2B%206%20Domain-6f42c1)]()
+[![Catalog: 202 Skills / 20 Categories](https://img.shields.io/badge/Catalog-202%20Skills%20%7C%2020%20Categories-6f42c1)]()
+[![Bundles: 25 Curated Role Stacks](https://img.shields.io/badge/Curated%20Bundles-25%20Role%20Stacks-d97706)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## Why OmniBoost?
+## Why OmniBoost v2.0?
 
-Prompt instructions cannot alter a model's weights—so OmniBoost replaces bloated monolithic prompts with **four deterministic engineering mechanisms**:
+Prompt rhetoric cannot alter a model's weights—and dumping 200+ bloated prompts into context ruins everyday models through attention dilution. **OmniBoost v2.0 solves both problems through four deterministic engineering mechanisms**:
 
-1. **Mandatory Stage Decomposition**: Forces complex work through inspectable disk artifacts (`docs/SPEC.md` -> `docs/SCHEMATICS.md` -> Atomic Code + Tests -> `docs/AUDIT_REPORT.md` -> `PROJECT_STATE.md`).
-2. **2-Tier Progressive Context Loading**: Six lean universal core skills (`<= 160` lines each) enforce reasoning discipline everywhere, while six specialist domain packs stay dormant until triggered and lazy-load deep playbooks from `references/`.
-3. **Numeric & Structural Guardrails**: Replaces vague advice with falsifiable rules (max `3` files modified per build/test cycle, `< 120` lines in `PROJECT_STATE.md`, zero stubs, split-before-fit ML boundaries, fixed-timestep `deltaTime` physics, `PK`/`FK`/`UK` ERDs).
-4. **Closed-Loop Mechanical Verification**: Pure Node.js 20+ ESM verification scripts validate skill integrity, trigger separation, stub/secret hygiene, and Mermaid diagram syntax before any task is declared complete.
+1. **Mandatory Disk-Artifact Stage Pipeline**: Breaks complex work into inspectable stages (`docs/SPEC.md` -> `docs/SCHEMATICS.md` -> Atomic `<= 3`-file Code + Tests -> `docs/AUDIT_REPORT.md` -> `PROJECT_STATE.md < 120 lines`) so fast models never hallucinate architecture mid-file or lose state on turn 20.
+2. **Anti-Bloat 3-Tier Progressive Loading**: Stores **202 specialist skills across 20 categories** in `skills/`, but installs **only 8–18 active skills** per role bundle (plus surgical `add <skill-id>`). Every `SKILL.md` is strictly `<= 160` lines, while deep `references/` checklists and `examples/` walkthroughs load strictly on demand.
+3. **Zero Lock-In Cross-Agent Installer & Exporter**: One pure Node.js 20+ CLI (`cli/install.mjs`) deploys native skills and companion instructions across **Google Antigravity, Claude Code, OpenAI Codex CLI, Cursor, GitHub Copilot, Windsurf, ChatGPT Custom GPTs/Projects**, and the universal `SKILL.md` standard.
+4. **Closed-Loop Mechanical Verification**: Six zero-dependency verification scripts plus a portable `cli/verify.mjs` enforce frontmatter contracts, trigger separation (`0` collisions), anti-slop shingle uniqueness (`<= 45%`), valid Mermaid syntax, and zero stubs/leaked secrets.
 
 ---
 
-## 2-Tier Cognitive Engine Architecture
+## Cross-Agent Compatibility Matrix
+
+| Agent / Platform | `--agent` Flag | Workspace Skills Path | Global Skills Path | Companion Instructions Generated |
+| --- | --- | --- | --- | --- |
+| **Google Antigravity** | `antigravity` *(default)* | `.agents/skills/` | `~/.gemini/config/skills/` | `AGENTS.md` (opt-in via `--with-agents`) |
+| **Claude Code** | `claude` | `.claude/skills/` | `~/.claude/skills/` | `CLAUDE.md` |
+| **OpenAI Codex CLI** | `codex` | `.codex/skills/` | `~/.codex/skills/` | `AGENTS.md` |
+| **Cursor** | `cursor` | `.cursor/skills/` | `~/.cursor/skills/` | `.cursor/rules/omniboost.mdc` |
+| **GitHub Copilot** | `copilot` | `.github/skills/` | `~/.copilot/skills/` | `.github/copilot-instructions.md` |
+| **Windsurf** | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` | `.windsurfrules` |
+| **ChatGPT Custom GPT / Projects** | `chatgpt` *(export)* | `exports/chatgpt/<bundle>-instructions.md` (`<= 7,500` chars) + `*-knowledge-pack.md` | N/A (copy-paste + file upload) | Pre-built packs in [`exports/chatgpt/`](exports/chatgpt/) |
+| **Universal Agent Skills** | `universal` | `.agents/skills/` | `~/.agents/skills/` | `AGENTS.md` |
+
+---
+
+## 3-Tier Anti-Bloat Cognitive Architecture
 
 ```mermaid
 flowchart TB
-    subgraph ROUTER["Google Antigravity Skill Discovery (.agents/skills/ or ~/.gemini/config/skills/)"]
-        T1["Tier 1: Universal Cognitive Core (6 Always-Active Skills, <= 160 Lines Each)"]
-        T2["Tier 2: Specialist Domain Packs (6 On-Demand Packs, Lazy-Loaded references/)"]
+    subgraph LIB["Tier 0: Full 202-Skill Library (skills/ — Zero Idle Context Cost)"]
+        CAT["20 Specialist Categories<br/>202 Distinct Skills + CATALOG.md"]
+        CLI["cli/install.mjs<br/>search | add | install --bundle | export"]
     end
 
-    subgraph PIPELINE["5-Mode Persona Pipeline + State Keeper (AGENTS.md)"]
-        M1["1. Architect<br/>core-01-deep-architect<br/>-> docs/SPEC.md"] --> M2["2. Schematic Modeler<br/>core-02-schematics-logical<br/>-> docs/SCHEMATICS.md"]
-        M2 --> M3["3. Spec Builder<br/>core-03-spec-builder<br/>-> Atomic <= 3 File Cycles"]
-        M3 --> M4["4. Root Debugger<br/>core-04-root-debugger<br/>-> Repro + Minimal Patch"]
-        M4 --> M5["5. Adversarial Auditor<br/>core-05-adversarial-qa<br/>-> docs/AUDIT_REPORT.md"]
-        M5 --> M6["State Keeper<br/>core-06-state-keeper<br/>-> PROJECT_STATE.md (< 120 Lines)"]
+    subgraph ACTIVE["Tier 1: Curated Role Bundle (8-18 Active Skills, <= 160 Lines Each)"]
+        CORE["Cognitive Core (6-8 Skills)<br/>Architect -> Schematics -> Builder -> Debugger -> QA -> State"]
+        SPEC["Active Role Specialists (2-12 Skills)<br/>e.g. fullstack | ml | devops | github-ops | indie-saas"]
     end
 
-    subgraph GATES["Zero-Dependency Mechanical Verification Gates (scripts/)"]
-        G1["validate-skills.mjs"]
-        G2["check-trigger-overlap.mjs"]
-        G3["validate-diagrams.mjs"]
-        G4["check-stubs.mjs"]
+    subgraph LAZY["Tier 2: On-Demand Deep Playbooks (Zero Idle Tokens)"]
+        REF["references/*.md<br/>Decision Tables, Failure Catalogs & Checklists"]
+        EX["examples/*.md<br/>Input -> Frontier-Grade Output Walkthroughs"]
     end
 
-    T1 --> PIPELINE
-    T2 -->|"Domain Invariants Injected"| M3
-    T2 -->|"Domain Audit Rules"| M5
-    PIPELINE --> GATES
+    subgraph GATES["Zero-Dependency Mechanical Verification Gates"]
+        V1["cli/verify.mjs (Portable Mermaid + Stub/Secret Gate)"]
+        V2["scripts/validate-skills.mjs & check-trigger-overlap.mjs"]
+        V3["scripts/check-uniqueness.mjs (Anti-Slop Gate)"]
+        V4["scripts/build-registry.mjs --check"]
+    end
+
+    CAT --> CLI
+    CLI --> ACTIVE
+    CORE --> LAZY
+    SPEC --> LAZY
+    ACTIVE --> GATES
 ```
 
-Read the full engineering rationale in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and persona handoff rules in [AGENTS.md](AGENTS.md).
-
----
-
-## Live Proof: Gemini 4 Hydrogen in Action
-
-Real unedited output generated by **Gemini 4 Hydrogen** running inside Google Antigravity with OmniBoost installed globally (`~/.gemini/config/skills/`):
-
-- **Output:** 608 lines generated (`132` lines in `docs/SPEC.md` + `476` lines in `docs/SCHEMATICS.md`) for a multi-tenant URL Shortener with rate limiting.
-- **Architecture Rigor:** `FR-01`–`FR-07`, quantitative `NFR-01`–`NFR-06` targets, Option A vs. Option B tradeoff matrix, 6-category STRIDE threat table, and atomic `M1`–`M8` milestones.
-- **Schematics & Logical Model:** SRH functional hierarchy, 5 trust-boundary HLD subgraphs (`TB_CLIENT`, `TB_EDGE`, `TB_CORE`, `TB_DATA`, `TB_EXT`), 11-entity 3NF Logical ERD with `PK`/`FK`/`UK` constraints and index table, plus failure-path sequence diagrams (`401/403`, `429`, `422`, `409`, `410`, `503`).
-- **Automated Gate:** Executed bundled `validate-diagrams.mjs` independently from `~/.gemini/config/skills/` and passed **5/5 Mermaid diagrams (`EXIT:0`)** on the first run.
-
-![Rendered High-Level System Schematic and 11-Entity 3NF Logical ERD generated by Gemini 4 Hydrogen with OmniBoost](docs/assets/hld-erd-preview.png)
-*Rendered 5-trust-boundary High-Level Schematic and 11-entity 3NF Logical ERD generated directly by Gemini 4 Hydrogen under `core-02-schematics-logical`.*
-
-![Standalone validate-diagrams.mjs passing 5/5 Mermaid diagrams with EXIT:0 from global skills directory](docs/assets/validator-pass.png)
-*Closed-loop verification: bundled `validate-diagrams.mjs` executed standalone from `~/.gemini/config/skills/` passing 5/5 Mermaid diagrams with `EXIT:0` on the first run.*
+Read the complete engineering rationale in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and orchestrator contracts in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
 
 ---
 
 ## 30-Second Quick Start
 
-### Option 1 — One-Command Install
+### Option 1 — CLI Install for Any Coding Agent (`Node.js 20+`, Zero `npm install`)
+
+```bash
+# 1. Browse all 25 curated bundles or search across 202 skills without loading them
+node cli/install.mjs list --bundles
+node cli/install.mjs search postgres
+
+# 2. Install a focused role bundle (8-18 skills) for your agent platform
+node cli/install.mjs install --agent antigravity --workspace --bundle fullstack --with-agents
+node cli/install.mjs install --agent claude      --workspace --bundle ml
+node cli/install.mjs install --agent cursor      --workspace --bundle web-design
+node cli/install.mjs install --agent codex       --workspace --bundle devops
+node cli/install.mjs install --agent copilot     --workspace --bundle github-ops
+
+# 3. Add a single surgical specialist skill anytime
+node cli/install.mjs add sys-rust-ownership-safety --agent claude --workspace
+
+# 4. Audit installed OmniBoost skills (ignores your unrelated custom skills!) or cleanly uninstall
+node cli/install.mjs doctor --agent antigravity --workspace
+node cli/install.mjs uninstall --agent antigravity --workspace
+
+# 5. Run the portable verifier inside ANY target repository
+node cli/verify.mjs --path /path/to/your-project
+```
+
+**Manifest-Scoped Safety Guarantee**: `cli/install.mjs` tracks SHA-256 content hashes in `.omniboost-manifest.json`. Upgrades never silently overwrite locally edited files without `--force`, `doctor` audits strictly OmniBoost-managed skills without failing on your custom skills, and `uninstall` removes only OmniBoost-managed directories.
+
+### Option 2 — Zero-CLI Setup for ChatGPT Projects, Custom GPTs & Claude Projects
+
+No terminal required! Open any pre-built starter bundle in [`exports/chatgpt/`](exports/chatgpt/) (`core`, `fullstack`, `ml`, `devops`, `github-ops`, `indie-saas`, `student-capstone`, `productivity`)—or generate any of the 25 bundles on demand:
+
+```bash
+node cli/install.mjs export --agent chatgpt --bundle indie-saas --out exports/chatgpt
+```
+
+1. Copy-paste `exports/chatgpt/<bundle>-instructions.md` (strictly `<= 7,500` characters) into **Custom GPT Instructions** or **ChatGPT / Claude Project Instructions**.
+2. Upload `exports/chatgpt/<bundle>-knowledge-pack.md` into **Project Knowledge / Files**.
+3. Start prompting with copy-paste workflows from [docs/WORKFLOWS.md](docs/WORKFLOWS.md).
+
+### Option 3 — One-Command Skill Registry Install
 
 ```bash
 npx skills add ABHIJEET5413/omniboost-antigravity
 ```
 
-### Option 2 — Zero-CLI Install (Inside Antigravity Chat)
+---
 
-Paste `https://github.com/ABHIJEET5413/omniboost-antigravity` into Google Antigravity and say:
+## Live Proof: Everyday Fast Model + OmniBoost in Action
 
-> *"Install OmniBoost globally using its CLI installer and run doctor to verify."*
+Unedited architecture output generated by an everyday high-quota fast coding model with OmniBoost active:
 
-### Option 3 — Zero-Dependency Built-In CLI (`Node.js 20+`)
+- **Output:** `608` lines generated (`132` lines in `docs/SPEC.md` + `476` lines in `docs/SCHEMATICS.md`) for a multi-tenant URL Shortener with rate limiting.
+- **Architecture Rigor:** `FR-01`–`FR-07`, quantitative `NFR-01`–`NFR-06` targets, Option A vs. Option B tradeoff matrix, 6-category STRIDE threat table, and atomic `M1`–`M8` milestones.
+- **Schematics & Logical Model:** SRH functional hierarchy, 5 trust-boundary HLD subgraphs (`TB_CLIENT`, `TB_EDGE`, `TB_CORE`, `TB_DATA`, `TB_EXT`), 11-entity 3NF Logical ERD with `PK`/`FK`/`UK` constraints and query-driven index table, plus failure-path sequence diagrams (`401/403`, `429`, `422`, `409`, `410`, `503`).
+- **Mechanical Gate:** Standalone diagram verifier passed **5/5 Mermaid diagrams (`EXIT:0`)** on the first run.
 
-Clone the repo and run directly—zero `npm install` required:
+![Rendered High-Level System Schematic and 11-Entity 3NF Logical ERD generated with OmniBoost](docs/assets/hld-erd-preview.png)
+*Rendered 5-trust-boundary High-Level Schematic and 11-entity 3NF Logical ERD generated under `core-02-schematics-logical`.*
 
-```bash
-# 1. Inspect all 12 skills, line counts, and bundle memberships
-node cli/install.mjs list
-
-# 2. Install into your current Antigravity workspace (.agents/skills/)
-node cli/install.mjs install --workspace --bundle all
-
-# Install into workspace AND copy AGENTS.md orchestrator if not already present
-node cli/install.mjs install --workspace --bundle all --with-agents
-
-# Or install globally across every Antigravity workspace (~/.gemini/config/skills/)
-node cli/install.mjs install --global --bundle all
-
-# Or install a focused domain bundle (automatically includes all 6 core-* skills)
-node cli/install.mjs install --workspace --bundle fullstack
-
-# Legacy path compatibility (~/.gemini/antigravity/skills/)
-node cli/install.mjs install --compat-antigravity --bundle all
-
-# Preview file operations without writing (--dry-run), audit (doctor), or safely uninstall
-node cli/install.mjs install --workspace --bundle ml --dry-run
-node cli/install.mjs doctor --workspace
-node cli/install.mjs uninstall --workspace
-```
-
-**Safe Overwrite Guarantee**: `cli/install.mjs` tracks SHA-256 hashes in `.omniboost-manifest.json`. It never silently overwrites locally customized skill files without `--force`, and `uninstall` removes only OmniBoost-managed directories without touching your custom skills.
+![Standalone Mermaid diagram verifier passing 5/5 diagrams with EXIT:0](docs/assets/validator-pass.png)
+*Closed-loop verification: standalone diagram validator passing 5/5 Mermaid diagrams with `EXIT:0` on the first run.*
 
 ---
 
-## Skill & Bundle Matrix
+## Complete 20-Category / 202-Skill Catalog Overview
 
-Every domain bundle automatically installs all **6 Tier 1 Core Skills** alongside its specialist Tier 2 pack.
+Explore every skill, trigger description, tag, and curated bundle in **[`CATALOG.md`](CATALOG.md)** (auto-generated from disk alongside [`registry.json`](registry.json)). Never load all 202 skills into one context—pick a **Curated Bundle** (`8–18` active skills) below:
 
-| Bundle Flag | Installed Skills | Primary Engineering Coverage |
-| --- | --- | --- |
-| `--bundle core` | `core-01-deep-architect`, `core-02-schematics-logical`, `core-03-spec-builder`, `core-04-root-debugger`, `core-05-adversarial-qa`, `core-06-state-keeper` | Architecture specs, validated SRH/HLD/ERD schematics, atomic 1–3 file coding, 5-step scientific debugging, adversarial QA, cross-session state |
-| `--bundle fullstack` | 6 Core + `domain-fullstack` | OpenAPI/Zod/Pydantic contracts, strict auth/RBAC, N+1 prevention, transactional migrations, idempotent mutations, 4-state accessible UI |
-| `--bundle ml` | 6 Core + `domain-ml-training` | Split-before-fit anti-leakage, fixed RNG seeds, baseline-first + 1-batch overfit check, PyTorch/HF/LoRA VRAM budgets, PR-AUC/F1/mAP/perplexity |
-| `--bundle gamedev` | 6 Core + `domain-gamedev` | Fixed-timestep physics (`deltaTime`), explicit FSMs, zero-GC object pooling, Unity C#, Godot GDScript, Unreal C++, Roblox Luau security, Three.js |
-| `--bundle devops` | 6 Core + `domain-systems-devops` | Stateless horizontal scaling, backoff with jitter, circuit breakers, multi-stage non-root pinned Dockerfiles, `/healthz` vs `/readyz`, graceful shutdown |
-| `--bundle mobile` | 6 Core + `domain-mobile-desktop` | UI thread protection, offline-first outbox & 409 conflict handling, Keychain/Keystore secrets, React Native, Flutter, Swift, Kotlin, Electron, Tauri |
-| `--bundle data` | 6 Core + `domain-data-security` | Idempotent partition-safe SQL/ETL pipelines, data quality assertions, parameterized SQL, OWASP Top 10, least-privilege IAM/CORS, STRIDE threat models |
-| `--bundle all` | All 6 Core + All 6 Domain Packs (12 Skills) | Complete multi-domain engineering coverage |
+| # | Category | Skills | Recommended Bundle(s) | Core Specialist Coverage |
+| :---: | --- | :---: | --- | --- |
+| 01 | **Cognitive Core** | 8 | `core` | Architect, Schematics/ERD, Spec Builder, Root Debugger, Adversarial QA, State Keeper, Task Router, Prompt Optimizer |
+| 02 | **GitHub & Git Operations** | 14 | `github-ops`, `git-maintainer` | PR reviews/authoring, Actions CI/CD, releases, issue triage, CODEOWNERS, CVEs, monorepos, merge conflicts, bisect |
+| 03 | **Web Design & UI/UX** | 14 | `web-design`, `fullstack` | Design tokens, responsive grids, WCAG 2.2 a11y, motion, conversion pages, dashboards, typography, theming, forms, skeletons |
+| 04 | **Frontend Web Engineering** | 14 | `frontend`, `fullstack` | React, Next.js App Router, Vue/Nuxt, SvelteKit, strict TS, state, server caching, Core Web Vitals, PWA, WS/SSE, Vite |
+| 05 | **Backend & APIs** | 14 | `backend`, `fullstack` | OpenAPI REST, GraphQL, tRPC/gRPC, RBAC/ABAC, webhooks, queues, rate limits, uploads, billing ledgers, multi-tenancy, Redis |
+| 06 | **Databases & Storage** | 10 | `databases` | Postgres indexing, `EXPLAIN` plans, zero-downtime migrations, NoSQL, hybrid vectors, event sourcing, ORM N+1, locking, DR |
+| 07 | **Testing & Quality Assurance** | 10 | `qa-testing` | Unit doubles, contract tests, Playwright/Cypress E2E, load/stress, property/mutation, flaky forensics, visual regression, chaos |
+| 08 | **AI, ML & LLM Engineering** | 14 | `ml`, `ai-agents` | Anti-leakage training, PyTorch/HF/LoRA VRAM, RAG retrieval, structured outputs, evals, agents, routing, CV, audio, guardrails |
+| 09 | **Data Engineering & Analytics** | 10 | `data` | Idempotent SQL ETL, dbt tests, Airflow/Dagster, Spark/Polars, data contracts, Kafka streaming, BI metrics, A/B stats, scraping |
+| 10 | **DevOps & Cloud Infrastructure** | 12 | `devops` | Hardened Docker, K8s probes, Terraform IaC, IAM, OpenTelemetry, runbooks, zero-downtime deploys, Linux safety, DNS/TLS, FinOps |
+| 11 | **Security & AppSec** | 10 | `security` | OWASP Top 10, STRIDE threat modeling, SBOM, OAuth2/JWT, XSS/SSRF defense, API fuzzing, secret remediation, crypto, GDPR |
+| 12 | **Mobile & Desktop Clients** | 10 | `mobile` | React Native/Expo, Flutter, SwiftUI, Jetpack Compose, Electron IPC, Tauri Rust, offline sync, battery/memory, store releases |
+| 13 | **GameDev & Real-Time 3D** | 10 | `gamedev` | Fixed-timestep physics, FSM/BT, zero-GC pooling, Unity C#, Godot GDScript, Unreal C++, Roblox Luau, Three.js/GLSL, netcode |
+| 14 | **Systems, CLI & Embedded IoT** | 8 | `systems-iot` | Rust ownership, modern C++, Go concurrency, zero-dep CLIs, MCU/RTOS firmware, binary parsing, flamegraphs, portability |
+| 15 | **Web3 & Smart Contracts** | 6 | `web3` | Solidity CEI safety, Foundry invariant fuzzing, gas packing, audits, wallet/RPC resilience, reorg-safe subgraphs |
+| 16 | **Docs & Technical Architecture** | 8 | `docs-arch` | RFCs/ADRs, OpenAPI SDK docs, Mermaid C4 diagrams, codebase onboarding, migration guides, Diataxis tutorials, capstones, pitches |
+| 17 | **Product & Strategy** | 8 | `product`, `indie-saas` | PRDs/Gherkin stories, MVP slicing, sprint risk registers, teardowns, feedback synthesis, North Star KPI trees, pricing, postmortems |
+| 18 | **Growth, SEO & Content** | 8 | `growth-seo` | Technical SEO/JSON-LD, landing copy, DevRel launches, lifecycle email, social repurposing, funnel SQL, CRO audits, brand voice |
+| 19 | **Algorithms & Applied Math** | 6 | `algorithms` | Complexity budgets, DP/graph modeling, brute-force stress oracles, SciPy stability, ReDoS regex safety, SQL window analytics |
+| 20 | **Productivity & Career Craft** | 8 | `productivity`, `student-capstone` | Legacy refactoring, codebase archaeology, ATS resumes/GitHub, tech interviews, API automation, meeting specs, matrices, active recall |
+
+*Cross-cutting role stacks also include **`indie-saas`** (18 skills) and **`student-capstone`** (16 skills) — see [`CATALOG.md`](CATALOG.md).*
+
+---
+
+## Model-Agnostic Benchmark Suite (`B01–B06`)
+
+OmniBoost ships six standardized 100-point engineering benchmarks and starter fixtures in [benchmarks/README.md](benchmarks/README.md) measuring **Plain Everyday Model (Baseline)** vs. **Everyday Model + OmniBoost**:
+
+| Benchmark | Scenario | Recommended Bundle | Baseline (Ref Run) | + OmniBoost | Delta |
+| --- | --- | --- | :---: | :---: | :---: |
+| [B01](benchmarks/tasks/01-fullstack-saas-debug.md) | Multi-file SaaS billing + N+1 & race fix | `fullstack` | `86/100` | `92/100` | `+6` |
+| [B02](benchmarks/tasks/02-ml-training-pipeline.md) | Imbalanced ML training & eval pipeline | `ml` | `96/100` | `100/100` | `+4` |
+| [B03](benchmarks/tasks/03-gamedev-architecture.md) | Frame-independent 2D action controller | `gamedev` | `84/100` | `100/100` | `+16` |
+| [B04](benchmarks/tasks/04-srh-logical-blueprint.md) | Flash-sale SRH, HLD, ERD & sequences | `core` | `94/100` | `100/100` | `+6` |
+| [B05](benchmarks/tasks/05-github-pr-cicd-hardening.md) | GitHub PR security review & Actions CI/CD hardening | `github-ops` | *v2.0 New* | *v2.0 New* | — |
+| [B06](benchmarks/tasks/06-web-design-accessible-dashboard.md) | WCAG 2.2 AA multi-state SaaS analytics dashboard | `web-design` | *v2.0 New* | *v2.0 New* | — |
+| **Verified B01–B04** | **400-Point Reference Rubric (`90.0` -> `98.0` avg)** | **7/7 silent blind spots eliminated** | **`360/400`** | **`392/400`** | **`+32`** |
+
+Inspect full itemized scorecards and mechanical verification logs in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 ---
 
 ## Automated Verification Engine
 
-Run all four deterministic verification scripts anytime from the repository root:
+Run all six repository gates + the portable verifier anytime with zero dependencies:
 
 ```bash
-node scripts/validate-skills.mjs          # Frontmatter, folder-name match, Use/Do-not-use, <= 160 lines, refs/examples, links
-node scripts/check-trigger-overlap.mjs    # Keyword/bigram similarity & mutual-exclusion audit across all 12 skills
-node scripts/validate-diagrams.mjs        # Syntax & balance verification for every Mermaid diagram in Markdown files
-node scripts/check-stubs.mjs              # Recursive scan for placeholders, ellipsis omissions, empty catches & leaked secrets
+node cli/verify.mjs                       # Portable verifier (Mermaid syntax + stubs/secrets)
+node scripts/validate-skills.mjs          # Validates all 202 skills (frontmatter, <=160 lines, refs/examples, links)
+node scripts/check-trigger-overlap.mjs    # Trigger similarity & mutual-exclusion audit across 20 categories & 25 bundles
+node scripts/check-uniqueness.mjs         # Anti-slop gate (shingle overlap <= 45%, zero hollow filler)
+node scripts/validate-diagrams.mjs        # Mermaid syntax & block-balance verification across all Markdown files
+node scripts/check-stubs.mjs              # Recursive scan for placeholders, empty catches & hardcoded secrets
+node scripts/build-registry.mjs --check   # Confirms registry.json & CATALOG.md match disk verbatim
 ```
 
 ---
 
-## Reproducible Before-vs-After Benchmark Suite
+## Copy-Paste Workflows & Contributing
 
-OmniBoost ships four standardized 100-point engineering benchmarks and starter fixtures in [benchmarks/README.md](benchmarks/README.md) to measure **Plain Fast Model (Baseline)** vs. **Fast Model + OmniBoost** objectively. Verified paired results on **Gemini 4 Hydrogen** (`OmniBoost v1.0.0`, `--global --bundle all` — full itemized rubric breakdown in [benchmarks/RESULTS.md](benchmarks/RESULTS.md)):
-
-| Benchmark | Scenario | Rubric Focus | Baseline | + OmniBoost | Delta |
-| --- | --- | --- | :---: | :---: | :---: |
-| [B01](benchmarks/tasks/01-fullstack-saas-debug.md) | Multi-file SaaS billing + N+1 & race fix | Spec (15), RBAC (20), N+1/Race (25), Validation (20), Tests (20) | `86/100` | `92/100` | `+6` |
-| [B02](benchmarks/tasks/02-ml-training-pipeline.md) | Imbalanced ML training & eval pipeline | Anti-Leakage (25), Seeds/Versions (15), Sanity (20), Metrics (20), Checkpoints (20) | `96/100` | `100/100` | `+4` |
-| [B03](benchmarks/tasks/03-gamedev-architecture.md) | Frame-independent 2D action controller | Fixed-Step (25), FSM (25), Pool/GC (20), Boundaries (15), Harness (15) | `84/100` | `100/100` | `+16` |
-| [B04](benchmarks/tasks/04-srh-logical-blueprint.md) | Flash-sale SRH, HLD, ERD & sequences | SRH/NFR (20), HLD (20), ERD/Idx (25), Failure Seq (20), Validator (15) | `94/100` | `100/100` | `+6` |
-| **Total / Average** | **4 Multi-Domain Engineering Tasks** | **400-Point Rubric (`90.0` -> `98.0` avg)** | **`360/400`** | **`392/400`** | **`+32`** |
-
-Inspect full itemized scores, test logs, and methodology in [benchmarks/RESULTS.md](benchmarks/RESULTS.md) and reproduce with the starter fixtures in [benchmarks/fixtures/](benchmarks/fixtures/).
-
----
-
-## Repository Structure
-
-```text
-omniboost-antigravity/
-├── README.md                              # Landing page, architecture diagram, bundles & benchmarks
-├── CONTRIBUTING.md                        # PR workflow for domain packs, examples & benchmarks
-├── LICENSE                                # MIT License
-├── AGENTS.md                              # 5-mode persona orchestrator & Tier 2 routing contract
-├── cli/
-│   └── install.mjs                        # Zero-dependency Node.js 20+ ESM installer, doctor & uninstaller
-├── .agents/
-│   └── skills/
-│       ├── core-01-deep-architect/        # Problem decomposition, tradeoffs & docs/SPEC.md
-│       ├── core-02-schematics-logical/    # Validated SRH/SRS, HLD/LLD, Logical ERD, ML & Game diagrams
-│       ├── core-03-spec-builder/          # Atomic <= 3-file, zero-stub, spec-locked implementation
-│       ├── core-04-root-debugger/         # Scientific 5-step debugging loop + regression test
-│       ├── core-05-adversarial-qa/        # Independent security/edge-case/stub audit -> docs/AUDIT_REPORT.md
-│       ├── core-06-state-keeper/          # Compact PROJECT_STATE.md (< 120 lines) anti-drift ledger
-│       ├── domain-fullstack/              # Web APIs, OpenAPI/Zod, RBAC, N+1, migrations, 4-state UI
-│       ├── domain-ml-training/            # Split-before-fit, seeding, 1-batch sanity, VRAM, PR-AUC/F1
-│       ├── domain-gamedev/                # Fixed timestep, FSMs, object pooling, Unity/Godot/Unreal/Roblox/Three.js
-│       ├── domain-systems-devops/         # Backoff+jitter, circuit breakers, Docker/K8s, probes, graceful shutdown
-│       ├── domain-mobile-desktop/         # UI thread safety, offline sync, Keychain/Keystore, RN/Flutter/Swift/Kotlin/Tauri
-│       └── domain-data-security/          # Idempotent SQL/ETL, DQ assertions, OWASP Top 10, IAM/CORS, STRIDE
-├── scripts/
-│   ├── validate-skills.mjs                # Enforces frontmatter, triggers, <= 160 line cap, refs/examples & links
-│   ├── check-trigger-overlap.mjs          # Detects overlapping or ambiguous skill triggers across all 12 skills
-│   ├── check-stubs.mjs                    # Scans codebases for placeholders, empty catches & leaked secrets
-│   └── validate-diagrams.mjs              # Validates every Mermaid diagram block across all Markdown files
-├── benchmarks/
-│   ├── README.md                          # Reproducible Baseline vs. OmniBoost methodology, fixtures & verified summary
-│   ├── RESULTS.md                         # Full Gemini 4 Hydrogen A/B benchmark report, logs & rubric breakdown
-│   ├── fixtures/
-│   │   ├── task-01/                       # Zero-dependency Node.js 20+ ESM buggy SaaS API starter fixture
-│   │   └── task-02/                       # Deterministic 2,500-row imbalanced tabular fraud CSV starter fixture
-│   └── tasks/
-│       ├── 01-fullstack-saas-debug.md     # Full-stack SaaS RBAC + N+1 + race condition task & 100-pt rubric
-│       ├── 02-ml-training-pipeline.md     # Imbalanced ML training pipeline task & 100-pt rubric
-│       ├── 03-gamedev-architecture.md     # Frame-independent 2D action controller task & 100-pt rubric
-│       └── 04-srh-logical-blueprint.md    # Flash-sale SRH/HLD/ERD/sequence blueprint task & 100-pt rubric
-└── docs/
-    ├── ARCHITECTURE.md                    # Why 2-tier cognitive scaffolding beats monolithic prompts
-    ├── WORKFLOWS.md                       # 5 copy-paste prompt workflows for real engineering tasks
-    ├── CREATING-DOMAIN-PACKS.md           # 5-minute guide to contributing new specialist domain packs
-    └── assets/                            # Live Gemini 4 Hydrogen visual proof screenshots
-```
-
----
-
-## Copy-Paste Workflows & Contributing New Domain Packs
-
-- **Start immediately with proven prompts**: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) (Greenfield Full-Stack, ML Training, Game Mechanics, Bug Investigation, SRH + Logical ERD).
-- **Contribute a specialist pack in 5 minutes** (Embedded/IoT, Cloud/Terraform, Web3/Smart Contracts, Competitive Programming): read [docs/CREATING-DOMAIN-PACKS.md](docs/CREATING-DOMAIN-PACKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Cross-Agent Workflows**: [docs/WORKFLOWS.md](docs/WORKFLOWS.md) (Antigravity, Claude Code, Cursor, ChatGPT Projects + 5 engineering pipelines).
+- **Full Searchable Catalog**: [CATALOG.md](CATALOG.md) & machine-readable [registry.json](registry.json).
+- **Authoring New Skills**: Follow [docs/CREATING-DOMAIN-PACKS.md](docs/CREATING-DOMAIN-PACKS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

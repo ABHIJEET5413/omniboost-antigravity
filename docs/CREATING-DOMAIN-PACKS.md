@@ -1,91 +1,78 @@
-# Creating a New Specialist Domain Pack (5-Minute Blueprint)
+# Authoring & Contributing OmniBoost v2.0 Skills (5-Minute Blueprint)
 
-OmniBoost's 2-Tier architecture makes it effortless for students and engineers to contribute new specialist Tier 2 packs—such as **Embedded/IoT (`domain-embedded-iot`)**, **Competitive Programming (`domain-competitive-dsa`)**, **Web3 / Smart Contracts (`domain-web3-contracts`)**, or **Cloud / Terraform IaC (`domain-cloud-terraform`)**—without bloating baseline context for unrelated projects.
-
-Follow this 5-step blueprint so your pack passes every automated OmniBoost verification gate on the first PR.
+OmniBoost v2.0 organizes **202+ specialist skills across 20 categories** under `skills/<category>/<skill-id>/` while keeping active agent sessions lean (`8–18` skills per curated bundle). Follow this blueprint so your new skill passes all 6 automated quality, trigger-separation, and anti-slop uniqueness gates on the first PR.
 
 ---
 
-## Step 1: Scaffold the Mandatory Directory Layout (1 Minute)
+## Step 1: Place Your Skill in the 2-Level Category Library
 
-Create your skill directory under `.agents/skills/domain-<slug>/` with all three required components:
+Create your folder under `skills/<category>/<skill-id>/` (pick the matching category from `scripts/catalog-config.mjs`) with all three mandatory artifacts:
 
 ```text
-.agents/skills/domain-<slug>/
+skills/<category>/<skill-id>/
 ├── SKILL.md                  # Required entrypoint — STRICTLY <= 160 lines
 ├── references/
-│   └── <deep-playbook>.md    # On-demand checklists, edge cases, framework idioms
+│   └── <deep-playbook>.md    # >= 30 substantive lines (decision tables, flags, failure catalogs)
 └── examples/
-    └── <worked-example>.md   # Concrete Input -> Frontier-Grade Output walkthrough
+    └── <worked-example>.md   # >= 35 substantive lines (realistic Input -> Frontier-Grade Output)
 ```
 
-**Naming Rule**: Lowercase hyphenated folder name (`domain-<slug>`), matching the YAML frontmatter `name:` field verbatim.
+**Naming Rule**: Lowercase hyphenated folder name (`<prefix>-<slug>`) matching the YAML `name:` field verbatim. Keep `.agents/skills/` reserved strictly for the lean 8-skill `01-cognitive-core` bundle.
 
 ---
 
-## Step 2: Author Crisp, Collision-Free Frontmatter (1 Minute)
+## Step 2: Author Crisp, Collision-Free v2.0 Frontmatter
 
-Copy this exact YAML header into `SKILL.md` and write sharply scoped triggers:
+Every `SKILL.md` MUST declare all five YAML fields:
 
 ```yaml
 ---
-name: domain-cloud-terraform
-description: >
-  Enforces infrastructure-as-code discipline for Terraform, OpenTofu, and
-  Pulumi: remote state locking, pinned provider/module versions, least-privilege
-  IAM policies, plan-before-apply drift checks, and blast-radius isolation.
-  Use when authoring Terraform HCL modules, OpenTofu/Pulumi stacks, remote state
-  backends, or cloud VPC/IAM provisioning code. Do not use when building web
-  app routes (use domain-fullstack), training ML models (use domain-ml-training),
-  writing game physics loops (use domain-gamedev), building container runtime
-  code or app probes (use domain-systems-devops), developing mobile/desktop
-  apps (use domain-mobile-desktop), or authoring SQL warehouse ETL
-  (use domain-data-security).
+name: ops-terraform-opentofu-iac
+category: 10-devops-cloud
+tags: [terraform, opentofu, iac, state-locking, cloud-infra]
+compatible_agents: [antigravity, claude, codex, chatgpt, cursor, copilot, universal]
+description: Enforces safe Infrastructure-as-Code workflows in Terraform and OpenTofu with remote encrypted state locking, pinned provider versions, plan-before-apply drift checks, and blast-radius module isolation. Use when authoring HCL modules, remote state backends, or VPC/cloud provisioning stacks. Do not use when building container Dockerfiles (use ops-docker-multistage-hardening), authoring Kubernetes workload manifests (use ops-kubernetes-probes-manifests), or tuning least-privilege IAM policies standalone (use ops-cloud-iam-least-privilege).
 ---
 ```
 
-**Trigger Hygiene Tip**: Always include BOTH `Use when...` AND `Do not use when...` naming neighboring packs explicitly so `scripts/check-trigger-overlap.mjs` confirms zero routing ambiguity.
+**Trigger Hygiene**: Include BOTH explicit `Use when...` triggers AND explicit `Do not use when...` exclusions naming sibling skills inside your category and curated bundles so `scripts/check-trigger-overlap.mjs` verifies zero routing ambiguity.
 
 ---
 
-## Step 3: Write the Four Required Sections in `SKILL.md` (<= 160 Lines)
+## Step 3: Write the Five Required Sections in `SKILL.md` (`<= 160` Lines)
 
-Keep `SKILL.md` crisp and checkable (target **65–130 lines**, hard cap **160 lines**), pushing deep framework detail into `references/`:
+Target **40–85 lines** (hard cap **160 lines**) and push deep lookup tables into `references/`:
 
-1. `## Pre-Flight Inspection Gate` — Exact manifests, lockfiles, hardware limits, or state files the agent must read before writing code.
-2. `## Deterministic Execution Protocol` — Numbered steps linking to your `references/*.md` playbooks and ending with an executable verification command (`terraform validate`, `forge test`, `cargo test`, etc.).
-3. `## Quantitative & Structural Guardrails` — Concrete numeric/falsifiable rules (e.g., *"zero wildcard IAM `*:*`"*, *"RAM usage <= 32 KB on MCU"*, *"100% invariant fuzz coverage"*), never vague prose.
-4. `## Anti-Pattern Firewall ("Strictly Forbidden")` — Explicit bans against the top 5 silent fast-model mistakes in your domain.
-5. `## Progressive References & Worked Example` — Relative Markdown links to every file inside `references/` and `examples/`.
-
----
-
-## Step 4: Add Deep `references/` & a Realistic `examples/` Walkthrough
-
-- **`references/`**: Put the senior-engineer checklists, failure catalogs, memory/gas/latency tables, and tool idioms that only load after your pack activates.
-- **`examples/`**: Provide at least one realistic end-to-end **Input Request -> Frontier-Grade Output** walkthrough with complete, zero-stub code (and valid Mermaid diagrams if architectural) demonstrating the exact quality bar.
-- **No Stubs or Real Secrets**: Every code snippet inside `references/` and `examples/` is scanned by `scripts/check-stubs.mjs`—write complete production-grade snippets with synthetic env references instead of fake API keys.
+1. `## Pre-Flight Inspection Gate` — Exact files, manifests, configs, or runtime states to inspect before acting.
+2. `## Deterministic Execution Protocol` — Numbered, concrete steps ending in a verifiable artifact or command.
+3. `## Quantitative & Structural Guardrails` — Falsifiable numeric/structural thresholds (e.g., *"zero wildcard IAM `*:*`"*, *"<= 35 words per slide"*, *"p95 < 100 ms"*). Never write hollow clichés like *"write clean code"* or *"follow best practices"*.
+4. `## Anti-Pattern Firewall ("Strictly Forbidden")` — The top 4–5 silent mistakes everyday models actually make in this exact task.
+5. `## Progressive References & Worked Example` — Valid relative Markdown links to `references/*.md` and `examples/*.md`.
 
 ---
 
-## Step 5: Wire Bundle Membership & Run All Verification Gates
+## Step 4: Write Genuine, Zero-Slop `references/` & `examples/`
 
-1. (Optional for official repo bundles) Register your new pack in `cli/install.mjs` (`DOMAIN_SKILLS` + `BUNDLES`), `AGENTS.md` (Section 3 routing table), and `README.md` (Bundle Matrix).
-2. Run all four mechanical verification gates from the repository root and confirm every command exits `0`:
+- **`references/` (`>= 30` substantive lines, excluding blank lines/headings/fences)**: Deep senior-practitioner decision matrices, failure-mode tables, engine gotchas, and verification checklists.
+- **`examples/` (`>= 35` substantive lines)**: Realistic `Input Request` -> `Frontier-Grade Output` walkthrough with runnable, complete code/SQL/specs (zero stubs, zero empty `catch {}`, zero realistic API keys/PEM blocks).
+- **Anti-Slop Gate**: `scripts/check-uniqueness.mjs` compares 5-gram shingles across ALL 202 skills and fails if any pair exceeds `45%` body overlap or contains hollow filler phrases.
+
+---
+
+## Step 5: Register Bundle Membership, Rebuild Catalog & Verify Exit `0`
+
+1. If adding the skill to an existing or new curated bundle (`8–18` active skills max), register it in [`scripts/catalog-config.mjs`](../scripts/catalog-config.mjs) and increment the category's `expected` count.
+2. Regenerate `registry.json` and `CATALOG.md`, then run all six verification gates + portable verifier:
 
 ```bash
+node scripts/build-registry.mjs
 node scripts/validate-skills.mjs
 node scripts/check-trigger-overlap.mjs
+node scripts/check-uniqueness.mjs
 node scripts/validate-diagrams.mjs
 node scripts/check-stubs.mjs
-node cli/install.mjs list
+node cli/verify.mjs
+node scripts/build-registry.mjs --check
 ```
 
-### High-Value Community Domain Pack Ideas
-
-| Proposed Pack ID | Target Scope | Example Hard Guardrails |
-| --- | --- | --- |
-| `domain-embedded-iot` | C/C++/Rust firmware, ESP32/STM32, RTOS, MQTT | Zero dynamic `malloc` in ISRs, watchdog timers, fixed-width ints, brownout safety |
-| `domain-cloud-terraform` | Terraform, OpenTofu, Pulumi, AWS/GCP/Azure IaC | Remote state lock, pinned providers, `plan` diff review, least-privilege IAM |
-| `domain-web3-contracts` | Solidity, Foundry, Anchor/Rust smart contracts | Checks-Effects-Interactions, reentrancy guards, integer bounds, invariant fuzzing |
-| `domain-competitive-dsa` | Algorithms, C++/Rust/Python CP & interviews | Tight Big-O time/space proof before coding, stress-test brute-force oracle |
+Every single command MUST exit with status `0` before opening a pull request.
